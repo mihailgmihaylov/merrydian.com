@@ -353,3 +353,4 @@ body { top: 0 !important; position: static !important; }
 @media (max-width: 420px) { .top { gap: 12px; } .top .logo { font-size: 1.25rem; } .top .logo-badge { width: 34px; height: 34px; margin-right: 8px; } }
 .mainnav a, .btn { white-space: nowrap; }
 @media (min-width: 1000px) and (max-width: 1199px) { .top { gap: 14px; } .mainnav { gap: 16px; font-size: .86rem; } }
+.h-captcha { min-height: 78px; }

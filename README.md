@@ -69,6 +69,8 @@ python3 tools/build_site.py && python3 -m http.server -d site 8000
 1. **Contact form:** messages go through [Web3Forms](https://web3forms.com) to the inbox the
    access key was created with. The key is `"web3forms_key"` in `content/site.json` (it is meant
    to be public). To receive messages elsewhere, create a new key and replace it.
+   The form has an hCaptcha spam check (required by the Web3Forms form settings); its public
+   site key is `"hcaptcha_sitekey"`. hCaptcha loads only on the contact page.
 2. **GitHub Pages:** repository *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 3. **Domain:** *Settings → Pages → Custom domain* → `merrydian.com`, with DNS:
    * apex `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
@@ -82,7 +84,8 @@ python3 tools/build_site.py && python3 -m http.server -d site 8000
 * No analytics, cookies or third-party scripts are loaded by default. Google Translate loads
   only after a visitor chooses another language; YouTube videos use `youtube-nocookie.com`.
 * Every page sets a Content-Security-Policy: scripts, styles, images and fonts only from the
-  site itself, the form may only post to Web3Forms, frames only from YouTube. Visitors who
+  site itself, the form may only post to Web3Forms, frames only from YouTube (and hCaptcha
+  on the contact page). Visitors who
   picked a translation get a policy that also allows Google Translate (it needs inline scripts).
   The policy is in `csp()` in `tools/build_site.py`.
 * E-mail addresses are stored reversed in the HTML (`data-e`) and put back by `app.js`, so

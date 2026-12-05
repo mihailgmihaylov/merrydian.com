@@ -58,6 +58,11 @@ def human_date(d):
 # ---------------------------------------------------------------- images
 
 @lru_cache(None)
+def file_version(path):
+    return hashlib.sha256((SITE / path.lstrip('/')).read_bytes()).hexdigest()[:10]
+
+
+@lru_cache(None)
 def listdir(d):
     try:
         return tuple(os.listdir(d))
@@ -150,6 +155,9 @@ class Page:
     def asset(self, path):
         return self.pre + quote(path.lstrip('/'), safe='/%')
 
+    def versioned(self, path):  # ?v=<content hash>, so browsers fetch a changed file at once
+        return self.asset(path) + '?v=' + file_version(path)
+
     def img(self, path, sizes='100vw', want=800, alt='', cls='', eager=False, extra=''):
         vs = variants(path)
         src = pick(path, want)
@@ -199,32 +207,35 @@ def icon(name, size=22):
 # ---------------------------------------------------------------- security
 
 GOOGLE_TRANSLATE = 'https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com'
+HCAPTCHA = 'https://hcaptcha.com https://*.hcaptcha.com'
 
 
-def csp(translate=False):
+def csp(translate=False, captcha=False):
     """Content-Security-Policy: only this site, the contact form and YouTube.
     Google Translate runs inline scripts in a hidden frame, so a visitor who has chosen
-    another language gets a policy that also allows Google and inline scripts."""
+    another language gets a policy that also allows Google and inline scripts.
+    The contact page also allows hCaptcha (the form's spam check)."""
     g = ' ' + GOOGLE_TRANSLATE if translate else ''
+    h = ' ' + HCAPTCHA if captcha else ''
     return '; '.join([
         "default-src 'self'",
-        "script-src 'self'" + (" 'unsafe-inline'" + g if translate else ''),
-        "style-src 'self' 'unsafe-inline'" + g,
+        "script-src 'self'" + (" 'unsafe-inline'" + g if translate else '') + h,
+        "style-src 'self' 'unsafe-inline'" + g + h,
         "img-src 'self' data:" + (' https://*.gstatic.com https://*.googleapis.com https://*.google.com' if translate else ''),
         "font-src 'self'",
-        "connect-src 'self' https://api.web3forms.com" + (' https://translate.googleapis.com https://translate-pa.googleapis.com' if translate else ''),
-        "frame-src https://www.youtube-nocookie.com" + (" 'self' https://translate.google.com" if translate else ''),
+        "connect-src 'self' https://api.web3forms.com" + (' https://translate.googleapis.com https://translate-pa.googleapis.com' if translate else '') + h,
+        "frame-src https://www.youtube-nocookie.com" + (" 'self' https://translate.google.com" if translate else '') + h,
         "form-action https://api.web3forms.com",
         "base-uri 'self'",
         "object-src 'none'",
     ])
 
 
-def head_js(extra=''):
+def head_js(extra='', captcha=False):
     """The one inline script, run first: picks the security policy, then applies the saved theme."""
     return ("(function(d){var t=/googtrans=\\/bg\\/[a-z]/.test(d.cookie);"
-            "d.write('<meta http-equiv=\"Content-Security-Policy\" content=\"'+(t?" + json.dumps(csp(True))
-            + ":" + json.dumps(csp(False)) + ")+'\">');" + extra
+            "d.write('<meta http-equiv=\"Content-Security-Policy\" content=\"'+(t?" + json.dumps(csp(True, captcha))
+            + ":" + json.dumps(csp(False, captcha)) + ")+'\">');" + extra
             + "try{var m=localStorage.getItem('md-theme');if(m)d.documentElement.dataset.theme=m}catch(e){}})(document)")
 
 
@@ -243,7 +254,7 @@ def hide_emails(page_html):
 
 # ---------------------------------------------------------------- layout
 
-def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=False, extra_js=''):
+def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=False, extra_js='', captcha=False):
     full_title = CFG['name'] if home else f'{title} — {CFG["name"]}'
     desc = EMAIL.sub(lambda e: e.group(0).replace('@', ' [at] '), desc or CFG['description'])
     canonical = CFG['url'] + '/' + (quote(pg.path) + '/' if pg.path else '')
@@ -265,7 +276,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <html lang="bg">
 <head>
 <meta charset="utf-8">
-<script>{head_js(extra_js)}</script>
+<script>{head_js(extra_js, captcha)}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full_title)}</title>
@@ -284,7 +295,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <link rel="icon" href="{pg.asset('/wp-content/uploads/2018/05/cropped-om-light-1-192x192.png')}" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="{pg.asset('/wp-content/uploads/2018/05/cropped-om-light-1-180x180.png')}">
 <link rel="preload" href="{pg.asset('/assets/fonts/prata-cyrillic.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pg.asset('/assets/style.css')}">
+<link rel="stylesheet" href="{pg.versioned('/assets/style.css')}">
 </head>
 <body class="{'home' if home else ''}{' solid-top' if solid else ''}">
 <a class="skip" href="#main">Към съдържанието</a>
@@ -337,7 +348,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
   <button class="iconbtn lb-next" type="button" data-lb="next" aria-label="Следваща">{icon('right')}</button>
 </dialog>
 <div id="gt-el" hidden></div>
-<script src="{pg.asset('/assets/app.js')}" defer></script>
+<script src="{pg.versioned('/assets/app.js')}" defer></script>
 </body>
 </html>
 ''')
@@ -610,13 +621,14 @@ def build_contact(item):
     <label>Имейл<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
     <label>Относно<select name="topic">{''.join(f'<option>{t}</option>' for t in topics)}</select></label>
     <label>Съобщение<textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+    <div class="h-captcha" data-sitekey="{CFG['hcaptcha_sitekey']}" data-hl="bg"></div>
     <button class="btn" type="submit">Изпрати {icon('arrow', 18)}</button>
     <p class="form-status" data-form-status role="status"></p>
   </form>
 </div></section>''' + f'''<section class="sec tint"><div class="wrap faq">
   <div><div class="eyebrow">Въпроси</div><h2>Преди да пишеш</h2></div><div>{faq_list(CFG['faq'][:4])}</div>
 </div></section>'''
-    return pg, layout(pg, 'Контакт', body, tab='contact')
+    return pg, layout(pg, 'Контакт', body, tab='contact', captcha=True)
 
 
 def build_faq():

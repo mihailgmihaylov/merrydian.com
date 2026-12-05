@@ -205,11 +205,25 @@
   const form = $('[data-form]');
   if (form) {
     const status = $('[data-form-status]', form);
+    const cap = $('.h-captcha', form);
+    if (cap) {  // spam check required by Web3Forms; loaded only on this page
+      cap.dataset.theme = darkNow() ? 'dark' : 'light';
+      const s = document.createElement('script');
+      s.src = 'https://js.hcaptcha.com/1/api.js?recaptchacompat=off&hl=bg';
+      s.async = true;
+      document.head.append(s);
+    }
+    const resetCaptcha = () => { try { window.hcaptcha && hcaptcha.reset(); } catch (err) {} };
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (form.access_key.value.startsWith('YOUR_')) {
         status.className = 'form-status err';
         status.textContent = 'Формата още не е свързана. Моля, пиши на ' + OFFICE + ' или се обади.';
+        return;
+      }
+      if (cap && !(form.elements['h-captcha-response'] || {}).value) {
+        status.className = 'form-status err';
+        status.textContent = 'Моля, потвърди, че не си робот (отметката над бутона).';
         return;
       }
       const btn = $('button[type=submit]', form);
@@ -221,9 +235,12 @@
         const j = await r.json();
         if (!j.success) throw new Error(j.message);
         form.reset();
+        resetCaptcha();
         status.className = 'form-status ok';
         status.textContent = 'Благодаря! Съобщението е изпратено — ще ти отговоря скоро.';
       } catch (err) {
+        console.warn('Contact form:', err.message);
+        resetCaptcha();
         status.className = 'form-status err';
         status.textContent = 'Нещо се обърка. Опитай пак или пиши на ' + OFFICE + '.';
       } finally {
