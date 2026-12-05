@@ -14,7 +14,7 @@ site/wp-content/ (photos). Every index.html under site/ is regenerated; old
 addresses that are no longer pages become small redirect pages, so links keep working.
 Standard library only.
 """
-import html, json, os, re, shutil, struct
+import base64, hashlib, html, json, os, re, shutil, struct
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -74,6 +74,20 @@ def img_size(path):
             head = f.read(26)
             if head[:8] == b'\x89PNG\r\n\x1a\n':
                 return struct.unpack('>II', head[16:24])
+            if head[:4] == b'RIFF' and head[8:12] == b'WEBP':
+                f.seek(12)
+                chunk = f.read(4)
+                f.seek(20)
+                data = f.read(10)
+                if chunk == b'VP8 ':
+                    w, h = struct.unpack('<HH', data[6:10])
+                    return w & 0x3FFF, h & 0x3FFF
+                if chunk == b'VP8L':
+                    b = int.from_bytes(data[1:5], 'little')
+                    return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+                if chunk == b'VP8X':
+                    return int.from_bytes(data[4:7], 'little') + 1, int.from_bytes(data[7:10], 'little') + 1
+                return None
             f.seek(2)
             while True:
                 marker = f.read(2)
@@ -96,10 +110,12 @@ def variants(path):
     size = img_size(path)
     if size:
         out.append((size[0], path))
-    if '/wp-content/gallery/' in path and name in listdir(SITE / d.lstrip('/') / 'm'):
-        ms = img_size(f'{d}/m/{name}')
-        if ms:
-            out.append((ms[0], f'{d}/m/{name}'))
+    for sub in ('m', 'l'):  # previews made by tools/make_thumbs.py
+        preview = f'{stem}.webp'
+        if preview in listdir(SITE / d.lstrip('/') / sub):
+            ps = img_size(f'{d}/{sub}/{preview}')
+            if ps:
+                out.append((ps[0], f'{d}/{sub}/{preview}'))
     base = re.sub(r'-scaled$', '', stem)
     for f in listdir(SITE / d.lstrip('/')):
         m = re.fullmatch(re.escape(base) + r'-(\d+)x(\d+)' + re.escape(ext), f)
@@ -180,11 +196,56 @@ def icon(name, size=22):
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name]}</svg>')
 
 
+# ---------------------------------------------------------------- security
+
+GOOGLE_TRANSLATE = 'https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com'
+
+
+def csp(translate=False):
+    """Content-Security-Policy: only this site, the contact form and YouTube.
+    Google Translate runs inline scripts in a hidden frame, so a visitor who has chosen
+    another language gets a policy that also allows Google and inline scripts."""
+    g = ' ' + GOOGLE_TRANSLATE if translate else ''
+    return '; '.join([
+        "default-src 'self'",
+        "script-src 'self'" + (" 'unsafe-inline'" + g if translate else ''),
+        "style-src 'self' 'unsafe-inline'" + g,
+        "img-src 'self' data:" + (' https://*.gstatic.com https://*.googleapis.com https://*.google.com' if translate else ''),
+        "font-src 'self'",
+        "connect-src 'self' https://api.web3forms.com" + (' https://translate.googleapis.com https://translate-pa.googleapis.com' if translate else ''),
+        "frame-src https://www.youtube-nocookie.com" + (" 'self' https://translate.google.com" if translate else ''),
+        "form-action https://api.web3forms.com",
+        "base-uri 'self'",
+        "object-src 'none'",
+    ])
+
+
+def head_js(extra=''):
+    """The one inline script, run first: picks the security policy, then applies the saved theme."""
+    return ("(function(d){var t=/googtrans=\\/bg\\/[a-z]/.test(d.cookie);"
+            "d.write('<meta http-equiv=\"Content-Security-Policy\" content=\"'+(t?" + json.dumps(csp(True))
+            + ":" + json.dumps(csp(False)) + ")+'\">');" + extra
+            + "try{var m=localStorage.getItem('md-theme');if(m)d.documentElement.dataset.theme=m}catch(e){}})(document)")
+
+
+EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+
+
+def hide_emails(page_html):
+    """Keep e-mail addresses out of the HTML that spam bots read; app.js puts them back for people."""
+    head, sep, body = page_html.partition('<body')
+    body = re.sub(r'href="mailto:([^"?]+)"', lambda m: f'href="#" data-e="{m.group(1)[::-1]}"', body)
+    body = re.sub(r'>([^<]+)<', lambda m: '>' + EMAIL.sub(
+        lambda e: f'<span class="notranslate" data-e="{e.group(0)[::-1]}">{e.group(0).replace("@", " [at] ")}</span>',
+        m.group(1)) + '<', body)
+    return head + sep + body
+
+
 # ---------------------------------------------------------------- layout
 
-def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=False):
+def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=False, extra_js=''):
     full_title = CFG['name'] if home else f'{title} — {CFG["name"]}'
-    desc = desc or CFG['description']
+    desc = EMAIL.sub(lambda e: e.group(0).replace('@', ' [at] '), desc or CFG['description'])
     canonical = CFG['url'] + '/' + (quote(pg.path) + '/' if pg.path else '')
     og = CFG['url'] + quote(image) if image else ''
     nav = ''.join(f'<a href="{pg.link(p)}"{" aria-current=page" if p == pg.path else ""}>{esc(t)}</a>' for p, t in CFG['nav'])
@@ -197,10 +258,12 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
     foot_practices = ''.join(f'<li><a href="{pg.link(p)}">{esc(t)}</a></li>' for p, t in CFG['practices'])
     foot_site = ''.join(f'<li><a href="{pg.link(p)}">{esc(t)}</a></li>' for p, t in CFG['nav'] + [('faq', 'Въпроси')])
     phone_href = 'tel:' + CFG['phone'].replace(' ', '')
-    return f'''<!DOCTYPE html>
+    return hide_emails(f'''<!DOCTYPE html>
 <html lang="bg">
 <head>
 <meta charset="utf-8">
+<script>{head_js(extra_js)}</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -217,7 +280,6 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <link rel="apple-touch-icon" href="{pg.asset('/wp-content/uploads/2018/05/cropped-om-light-1-180x180.png')}">
 <link rel="preload" href="{pg.asset('/assets/fonts/prata-cyrillic.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pg.asset('/assets/style.css')}">
-<script>try{{var t=localStorage.getItem('md-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body class="{'home' if home else ''}{' solid-top' if solid else ''}">
 <a class="skip" href="#main">Към съдържанието</a>
@@ -270,7 +332,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <script src="{pg.asset('/assets/app.js')}" defer></script>
 </body>
 </html>
-'''
+''')
 
 
 def page_hero(pg, title, *, eyebrow='', image=None, sub='', small=False):
@@ -425,7 +487,7 @@ def build_home():
 </section>
 
 <section class="end" id="contact">
-  {pg.img('/wp-content/gallery/random-images/DSC_2663.JPG', want=1600, cls='end-bg')}
+  {pg.img(CFG['end_image'], want=1600, cls='end-bg')}
   <div class="wrap">
     <div class="eyebrow">Следващата стъпка</div>
     <h2>Нека започнем.</h2>
@@ -560,10 +622,9 @@ def build_404():
     pg = Page('')
     body = f'''<section class="phero"><div class="wrap"><div class="eyebrow">404</div><h1>Тази страница я няма</h1>
 <p class="sub">Може би е преместена. Опитай от <a href="./">началната страница</a> или <a href="recipes/">дневника</a>.</p></div></section>'''
-    out = layout(pg, 'Страницата не е намерена', body)
     # 404.html is served for any missing address, so resolve links from the site root
-    base = "<script>document.write('<base href=\"'+(location.pathname.match(/^\\/merrydian\\.com\\//)?'/merrydian.com/':'/')+'\">')</script>"
-    return out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + base, 1)
+    base = r"""d.write('<base href="'+(location.pathname.match(/^\/merrydian\.com\//)?'/merrydian.com/':'/')+'">');"""
+    return layout(pg, 'Страницата не е намерена', body, extra_js=base)
 
 
 def redirect_page(src, target):

@@ -41,8 +41,10 @@ Each file in `content/posts` and `content/pages` starts with a small settings bl
 * **New post:** copy a file in `content/posts/`, change the settings and text, put photos in
   `site/wp-content/uploads/<year>/<month>/`.
 * **Prices, FAQ, course cards, hero photos, contacts:** edit `content/site.json`.
-* **New gallery photos:** add them to a folder in `site/wp-content/gallery/`, then run
-  `pip install Pillow && python3 tools/make_thumbs.py` to create the fast previews.
+* **New photos:** add them (gallery photos to a folder in `site/wp-content/gallery/`), then run
+  `pip install Pillow && python3 tools/make_thumbs.py`. It makes small WebP versions
+  (720 px for gallery photos, 1400 px for header/hero photos) that pages load instead of the
+  full-size originals.
   New albums are listed under `"albums"` in `content/site.json`.
 
 Push to `main` and the site is rebuilt and published automatically. To see it locally first:
@@ -75,8 +77,17 @@ python3 tools/build_site.py && python3 -m http.server -d site 8000
 Links inside the site are relative, so it also works under
 `https://<github-user>.github.io/merrydian.com/` before the domain is moved.
 
-## Privacy
+## Privacy and security
 
-All images had their metadata (EXIF/XMP, including GPS) removed during the migration.
-No analytics, cookies or third-party scripts are loaded by default; Google Translate loads
-only after a visitor chooses another language, YouTube videos use `youtube-nocookie.com`.
+* All images had their metadata (EXIF/XMP, including GPS) removed during the migration;
+  previews are generated without metadata.
+* No analytics, cookies or third-party scripts are loaded by default. Google Translate loads
+  only after a visitor chooses another language; YouTube videos use `youtube-nocookie.com`.
+* Every page sets a Content-Security-Policy: scripts, styles, images and fonts only from the
+  site itself, the form may only post to Web3Forms, frames only from YouTube. Visitors who
+  picked a translation get a policy that also allows Google Translate (it needs inline scripts).
+  The policy is in `csp()` in `tools/build_site.py`.
+* E-mail addresses are stored reversed in the HTML (`data-e`) and put back by `app.js`, so
+  spam bots that read the HTML do not see them. Write addresses normally in `content/`;
+  the build does this automatically.
+* The deploy workflow pins each GitHub Action to an exact commit.

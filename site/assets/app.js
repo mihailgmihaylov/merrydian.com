@@ -6,6 +6,15 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('js');
 
+  /* ---------- e-mail addresses (stored reversed so spam bots cannot read them) ---------- */
+  const unflip = s => s.split('').reverse().join('');
+  $$('[data-e]').forEach(el => {
+    const e = unflip(el.dataset.e);
+    if (el.tagName === 'A') el.href = 'mailto:' + e;
+    else el.textContent = e;
+  });
+  const OFFICE = unflip('moc.naidyrrem@eciffo');
+
   /* ---------- light / dark theme ---------- */
   const darkNow = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   $$('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
@@ -200,7 +209,7 @@
       e.preventDefault();
       if (form.access_key.value.startsWith('YOUR_')) {
         status.className = 'form-status err';
-        status.textContent = 'Формата още не е свързана. Моля, пиши на ' + 'office@merrydian.com' + ' или се обади.';
+        status.textContent = 'Формата още не е свързана. Моля, пиши на ' + OFFICE + ' или се обади.';
         return;
       }
       const btn = $('button[type=submit]', form);
@@ -216,7 +225,7 @@
         status.textContent = 'Благодаря! Съобщението е изпратено — ще ти отговоря скоро.';
       } catch (err) {
         status.className = 'form-status err';
-        status.textContent = 'Нещо се обърка. Опитай пак или пиши на office@merrydian.com.';
+        status.textContent = 'Нещо се обърка. Опитай пак или пиши на ' + OFFICE + '.';
       } finally {
         btn.disabled = false;
       }
