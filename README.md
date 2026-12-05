@@ -9,6 +9,7 @@ now served from GitHub Pages.
 | --- | --- |
 | `site/` | The published static site (deployed as-is by GitHub Actions). |
 | `tools/build_static.py` | Script that turned a crawl of the WordPress site into `site/`. |
+| `tools/theme/` | "Sand" design layer (`theme.css` + self-hosted fonts), copied to `site/assets/` and linked from every page. |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages on every push to `main`. |
 
 ## What was changed compared to the WordPress site
@@ -40,6 +41,15 @@ No database content, credentials, user accounts or server files are part of this
 
 Links inside the site are relative, so it also works under
 `https://<github-user>.github.io/merrydian.com/` before the domain is moved.
+
+## Design
+
+The original Sydney theme is kept, with a modern, mobile-first layer on top
+(`site/assets/theme.css`): warm sand palette, Cormorant Garamond headings, Inter text,
+card layouts, a slim sticky header and a full-height hero on phones. Colours and fonts are
+CSS variables at the top of the file. Edit `tools/theme/theme.css` and copy it to
+`site/assets/theme.css` (or rerun the build). Fonts are served from the site itself, so
+pages make no requests to Google Fonts.
 
 ## Editing content
 
