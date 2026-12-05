@@ -258,6 +258,9 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
     foot_practices = ''.join(f'<li><a href="{pg.link(p)}">{esc(t)}</a></li>' for p, t in CFG['practices'])
     foot_site = ''.join(f'<li><a href="{pg.link(p)}">{esc(t)}</a></li>' for p, t in CFG['nav'] + [('faq', 'Въпроси')])
     phone_href = 'tel:' + CFG['phone'].replace(' ', '')
+    fed = CFG['federation']
+    fed_btn = f'<a class="fed-btn notranslate" translate="no" href="{fed["url"]}" rel="noopener">{esc(fed["name"])}</a>'
+    badge = f'<img class="logo-badge" src="{pg.asset("/assets/img/wyf-badge.webp")}" width="40" height="40" alt="">'
     return hide_emails(f'''<!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -286,9 +289,10 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <body class="{'home' if home else ''}{' solid-top' if solid else ''}">
 <a class="skip" href="#main">Към съдържанието</a>
 <header class="top" id="top">
-  <a class="logo notranslate" translate="no" href="{pg.link('')}" aria-label="MerryDiAn — начало">Merry<span>DiAn</span></a>
+  <a class="logo notranslate" translate="no" href="{pg.link('')}" aria-label="MerryDiAn — начало">{badge}Merry<span>DiAn</span></a>
   <nav class="mainnav" aria-label="Основно меню">{nav}</nav>
   <div class="tools">
+    {fed_btn}
     <details class="lang">
       <summary aria-label="Език / Language">{icon('globe', 20)}<span data-lang-current>BG</span></summary>
       <div class="lang-menu notranslate" translate="no">{langs}</div>
@@ -300,6 +304,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 </header>
 <dialog class="menu" id="menu">
   <button class="iconbtn menu-close" type="button" data-menu-close aria-label="Затвори">{icon('close', 22)}</button>
+  {fed_btn}
   <nav class="menu-main">{menu_links}</nav>
   <div class="menu-sub"><div class="eyebrow">Практики</div>{menu_practices}</div>
   <div class="menu-contact"><a href="{phone_href}">{icon('phone', 18)} {CFG['phone']}</a><a href="mailto:{CFG['email']}">{icon('mail', 18)} {CFG['email']}</a></div>
@@ -310,8 +315,9 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="logo notranslate" translate="no" href="{pg.link('')}">Merry<span>DiAn</span></a>
+      <a class="logo notranslate" translate="no" href="{pg.link('')}">{badge}Merry<span>DiAn</span></a>
       <p>Йога, здраве и начин на живот с д-р Мария Дичева. Член на World Yoga Federation и официален посланик на Yoga Alliance International India.</p>
+      <a class="fed-logo" href="{fed["url"]}" rel="noopener" aria-label="{esc(fed["name"])}"><img src="{pg.asset("/assets/img/wyf-logo.webp")}" width="220" height="81" alt="{esc(fed["name"])}" loading="lazy"></a>
     </div>
     <div><h3>Практики</h3><ul>{foot_practices}</ul></div>
     <div><h3>Сайт</h3><ul>{foot_site}</ul></div>

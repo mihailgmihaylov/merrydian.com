@@ -4,6 +4,7 @@
   "description": "Йога, здраве и начин на живот с д-р Мария Дичева — обучения за йога инструктори с международен сертификат, онлайн практики, детска йога и йога приключения.",
   "phone": "+359 897 77 67 99",
   "email": "office@merrydian.com",
+  "federation": {"name": "World Yoga Federation", "url": "https://www.worldyogafederation.us/"},
   "facebook": "https://www.facebook.com/MerrydiAnYoga/",
   "web3forms_key": "a77411f1-78f8-4724-9c11-ede57ce70348",
   "languages": [

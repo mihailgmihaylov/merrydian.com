@@ -338,3 +338,16 @@ details:not(.lang) p { margin: -6px 0 22px; color: var(--muted); max-width: 640p
 body { top: 0 !important; position: static !important; }
 .skiptranslate > iframe, iframe.skiptranslate, #goog-gt-tt, .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-yAWNEb-L7lbkb { display: none !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+/* World Yoga Federation: badge in the logo, button in the header/menu, logo in the footer */
+.logo { display: inline-flex; align-items: center; }
+.logo-badge { width: 40px; height: 40px; flex: none; margin-right: 10px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px -4px #0006; }
+.fed-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 9px 16px; font: 700 .8rem var(--sans); letter-spacing: .02em; text-decoration: none; white-space: nowrap; background: #c01f2f; color: #fff; transition: transform .2s, background .2s; }
+.fed-btn::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.fed-btn:hover { background: #a3192a; transform: translateY(-1px); }
+.top .fed-btn { display: none; }
+@media (min-width: 1100px) { .top .fed-btn { display: inline-flex; } }
+.menu > .fed-btn { margin-bottom: 24px; padding: 12px 20px; font-size: .9rem; }
+.fed-logo { display: inline-block; margin-top: 18px; }
+.fed-logo img { width: 220px; height: auto; display: block; }
+@media (max-width: 420px) { .top { gap: 12px; } .top .logo { font-size: 1.25rem; } .top .logo-badge { width: 34px; height: 34px; margin-right: 8px; } }
