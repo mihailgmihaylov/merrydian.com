@@ -63,9 +63,9 @@ python3 tools/build_site.py && python3 -m http.server -d site 8000
 
 ## One-time setup
 
-1. **Contact form:** get a free access key at <https://web3forms.com> (enter the e-mail
-   address that should receive messages) and put it in `"web3forms_key"` in
-   `content/site.json`. The key is meant to be public.
+1. **Contact form:** messages go through [Web3Forms](https://web3forms.com). The access key is
+   `"web3forms_key"` in `content/site.json` (it is meant to be public). To send messages to a
+   different address, create a new key there and replace it.
 2. **GitHub Pages:** repository *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 3. **Custom domain:** *Settings → Pages → Custom domain* → `merrydian.com`, then point DNS:
    * apex `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
