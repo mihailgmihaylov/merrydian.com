@@ -1,39 +1,72 @@
 # merrydian.com
 
-Static archive of the MerryDiAn Yoga & Health website, formerly running on WordPress,
-now served from GitHub Pages.
+Website of MerryDiAn Yoga & Health (formerly WordPress), served from GitHub Pages as a
+static site. No database, server code, accounts or tracking.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
-| `site/` | The published static site (deployed as-is by GitHub Actions). |
-| `tools/build_static.py` | Script that turned a crawl of the WordPress site into `site/`. |
-| `tools/theme/` | "Sand" design layer (`theme.css` + self-hosted fonts), copied to `site/assets/` and linked from every page. |
-| `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages on every push to `main`. |
+| `content/site.json` | Settings and home page text: contacts, menu, hero photos, "За мен", course cards and prices, FAQ, gallery albums, languages, contact-form key. |
+| `content/posts/` | Journal posts ("Дневник"), one HTML file each. |
+| `content/pages/` | Regular pages (За мен, Онлайн йога, Курсове …). |
+| `content/events/` | Past events, listed in the journal. |
+| `content/redirects.json` | Old addresses that now point to another page. |
+| `tools/build_site.py` | Generates every page of `site/` from `content/` (Python 3, no packages needed). |
+| `site/assets/` | Design: `style.css` (colours are variables at the top), `app.js`, self-hosted fonts (Prata, Inter). |
+| `site/wp-content/` | Photos. Gallery albums are the folders in `site/wp-content/gallery/`. |
+| `.github/workflows/pages.yml` | On every push to `main`: runs the build and publishes `site/`. |
+| `tools/build_static.py`, `tools/extract_content.py` | One-time importers used for the WordPress migration (not needed day to day). |
 
-## What was changed compared to the WordPress site
+## Editing
 
-* All pages, posts, events, galleries and media were exported as plain HTML.
-* WordPress internals removed: REST API / oEmbed / XML-RPC links, generator tags,
-  AJAX endpoints and nonces, login/admin links, comment forms, RSS/iCal links.
-* Tracking removed: Google Analytics, reCAPTCHA, Facebook SDK and page widget.
-  The GTranslate language switcher is kept.
-* Every image had its metadata (EXIF/XMP, including GPS location) stripped and
-  originals larger than 2048 px were downscaled.
-* Booking pages and empty placeholder posts were dropped.
-* Site search now opens a DuckDuckGo search restricted to merrydian.com.
-* The contact form posts to [Web3Forms](https://web3forms.com) (free, 250 messages/month).
+Each file in `content/posts` and `content/pages` starts with a small settings block, then the text as HTML:
 
-No database content, credentials, user accounts or server files are part of this repository.
+```html
+<!--
+{
+  "title": "Копривата",
+  "path": "nettle",                      ← address: merrydian.com/nettle/
+  "date": "2020-07-21",                  ← posts only
+  "cat": "herbs",                        ← courses | retreats | herbs | news
+  "image": "/wp-content/uploads/2020/07/kopriva.jpg",
+  "hero": "/wp-content/…",               ← optional: header photo (default: "image" if it is large)
+  "gallery": "mira-mar-06-2018",         ← optional: show a gallery album under the text
+  "excerpt": "Short text for the cards…"
+}
+-->
+<p>Text …</p>
+```
+
+* **New post:** copy a file in `content/posts/`, change the settings and text, put photos in
+  `site/wp-content/uploads/<year>/<month>/`.
+* **Prices, FAQ, course cards, hero photos, contacts:** edit `content/site.json`.
+* **New gallery photos:** add them to a folder in `site/wp-content/gallery/`, then run
+  `pip install Pillow && python3 tools/make_thumbs.py` to create the fast previews.
+  New albums are listed under `"albums"` in `content/site.json`.
+
+Push to `main` and the site is rebuilt and published automatically. To see it locally first:
+
+```bash
+python3 tools/build_site.py && python3 -m http.server -d site 8000
+```
+
+## Features
+
+* Full-screen photo slideshow, story with numbers, course cards with prices, breathing exercise,
+  journal with category filters, photo gallery with albums and a full-screen viewer, FAQ.
+* Light and dark theme (follows the device, switch in the header; remembered per visitor).
+* Bottom navigation bar on phones.
+* Translation into English, German, French and Greek via Google Translate. Nothing is loaded from
+  Google until a visitor picks a language. The list is `"languages"` in `content/site.json`.
+* Every old WordPress address still works (redirects to the matching new page).
 
 ## One-time setup
 
 1. **Contact form:** get a free access key at <https://web3forms.com> (enter the e-mail
-   address that should receive messages), then replace `YOUR_WEB3FORMS_ACCESS_KEY` in
-   the site (`grep -rl YOUR_WEB3FORMS_ACCESS_KEY site/`). The key is meant to be public.
-2. **GitHub Pages:** repository *Settings → Pages → Build and deployment → Source:
-   GitHub Actions*.
+   address that should receive messages) and put it in `"web3forms_key"` in
+   `content/site.json`. The key is meant to be public.
+2. **GitHub Pages:** repository *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 3. **Custom domain:** *Settings → Pages → Custom domain* → `merrydian.com`, then point DNS:
    * apex `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    * `www` `CNAME` → `<github-user>.github.io`
@@ -42,33 +75,8 @@ No database content, credentials, user accounts or server files are part of this
 Links inside the site are relative, so it also works under
 `https://<github-user>.github.io/merrydian.com/` before the domain is moved.
 
-## Design
+## Privacy
 
-The original Sydney theme is kept, with a modern, mobile-first layer on top
-(`site/assets/theme.css`): warm sand palette, Cormorant Garamond headings, Inter text,
-card layouts, a slim sticky header and a full-height hero on phones. Colours and fonts are
-CSS variables at the top of the file. Edit `tools/theme/theme.css` and copy it to
-`site/assets/theme.css` (or rerun the build). Fonts are served from the site itself, so
-pages make no requests to Google Fonts.
-
-## Editing content
-
-Edit the HTML under `site/` directly and push to `main`. Pages are stored as
-`site/<slug>/index.html` (slugs are Cyrillic for most posts).
-
-## Rebuilding from WordPress (only if ever needed)
-
-```bash
-wget --mirror --page-requisites --convert-links --adjust-extension \
-  --restrict-file-names=nocontrol -e robots=off --domains=merrydian.com \
-  --reject-regex '(/wp-admin|/wp-json|/feed/|xmlrpc|wp-login|\?|/comments/|/embed/|ical)' \
-  https://merrydian.com/
-pip install beautifulsoup4 lxml Pillow
-python3 tools/build_static.py merrydian.com /path/to/extracted/wordpress site
-```
-
-## Local preview
-
-```bash
-python3 -m http.server -d site 8000
-```
+All images had their metadata (EXIF/XMP, including GPS) removed during the migration.
+No analytics, cookies or third-party scripts are loaded by default; Google Translate loads
+only after a visitor chooses another language, YouTube videos use `youtube-nocookie.com`.

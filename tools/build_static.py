@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Turn a wget crawl of the WordPress site into a clean static site.
+"""Step 1 of the original migration: turn a wget crawl of the WordPress site into
+a clean static archive. Its output is what tools/extract_content.py reads.
+Only needed if the site is ever re-imported from WordPress.
 
 Usage:
     build_static.py CRAWL_DIR WP_ROOT OUT_DIR
@@ -387,11 +389,6 @@ class Builder:
                     lambda m: f"url({m.group(1)}{self.rewrite_url(m.group(2), page_dir) or m.group(2)}{m.group(1)})",
                     st.string)
 
-        # site theme (tools/theme/theme.css), loaded last so it wins the cascade
-        if soup.head is not None:
-            href = posixpath.relpath("/assets/theme.css", "/" + page_dir if page_dir else "/")
-            soup.head.append(soup.new_tag("link", attrs={"rel": "stylesheet", "id": "site-theme", "href": href}))
-
         html = str(soup)
         # Remaining absolute self-references inside inline JSON etc.
         html = html.replace("https:\\/\\/merrydian.com\\/wp-json\\/", "")
@@ -537,8 +534,6 @@ class Builder:
         for p in sorted(self.pages):
             self.process_page(p)
         self.sanitize_images()
-        theme_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme")
-        shutil.copytree(theme_src, os.path.join(self.out, "assets"), dirs_exist_ok=True)
         # site extras
         open(os.path.join(self.out, ".nojekyll"), "w").close()
         with open(os.path.join(self.out, "robots.txt"), "w") as fh:

@@ -1,0 +1,442 @@
+{
+  "name": "MerryDiAn Yoga & Health",
+  "url": "https://merrydian.com",
+  "description": "Йога, здраве и начин на живот с д-р Мария Дичева — обучения за йога инструктори с международен сертификат, онлайн практики, детска йога и йога приключения.",
+  "phone": "+359 897 77 67 99",
+  "email": "office@merrydian.com",
+  "facebook": "https://www.facebook.com/MerrydiAnYoga/",
+  "web3forms_key": "YOUR_WEB3FORMS_ACCESS_KEY",
+  "languages": [
+    [
+      "bg",
+      "BG",
+      "Български"
+    ],
+    [
+      "en",
+      "EN",
+      "English"
+    ],
+    [
+      "de",
+      "DE",
+      "Deutsch"
+    ],
+    [
+      "fr",
+      "FR",
+      "Français"
+    ],
+    [
+      "el",
+      "EL",
+      "Ελληνικά"
+    ]
+  ],
+  "nav": [
+    [
+      "about",
+      "За мен"
+    ],
+    [
+      "my-services",
+      "Практики"
+    ],
+    [
+      "yoga-courses",
+      "Курсове"
+    ],
+    [
+      "recipes",
+      "Дневник"
+    ],
+    [
+      "gallery",
+      "Галерия"
+    ],
+    [
+      "contact",
+      "Контакт"
+    ]
+  ],
+  "tabbar": [
+    [
+      "",
+      "Начало",
+      "home"
+    ],
+    [
+      "yoga-courses",
+      "Курсове",
+      "courses"
+    ],
+    [
+      "recipes",
+      "Дневник",
+      "journal"
+    ],
+    [
+      "gallery",
+      "Галерия",
+      "gallery"
+    ],
+    [
+      "contact",
+      "Контакт",
+      "contact"
+    ]
+  ],
+  "practices": [
+    [
+      "online-yoga",
+      "Онлайн йога"
+    ],
+    [
+      "yoga-courses",
+      "Курсове за инструктори"
+    ],
+    [
+      "yoga-for-children",
+      "Йога за деца"
+    ],
+    [
+      "yoga-for-adults",
+      "Корпоративна йога"
+    ],
+    [
+      "healthy-workout-program",
+      "Healthy Workout Program"
+    ],
+    [
+      "recipes#retreats",
+      "Йога приключения"
+    ],
+    [
+      "gallery-video",
+      "Видео"
+    ]
+  ],
+  "hero": {
+    "eyebrow": "Йога · Здраве · Начин на живот",
+    "title": "Дишай.<br>Движи се.<br><em>Бъди.</em>",
+    "text": "Обучения за йога инструктори с международен сертификат, онлайн практики и приключения сред природата с д-р Мария Дичева.",
+    "slides": [
+      [
+        "/wp-content/uploads/2017/07/orange.jpg",
+        "Медитация при залез"
+      ],
+      [
+        "/wp-content/gallery/random-images/DSC3395.JPG",
+        "Рафтинг — йога приключение"
+      ],
+      [
+        "/wp-content/uploads/2017/09/yoga5.jpg",
+        "Баланс край езерото"
+      ],
+      [
+        "/wp-content/gallery/mira-mar-06-2018/IMG_3999.JPG",
+        "Йога сред скалите на Каваците"
+      ],
+      [
+        "/wp-content/gallery/random-images/DSC_2667.JPG",
+        "Йога в гората"
+      ]
+    ]
+  },
+  "story": {
+    "image": "/wp-content/gallery/others/IMG_2793.jpeg",
+    "image_alt": "Мария с учителя си в Индия",
+    "quote": "Няма нищо по-прекрасно от това да вършиш нещата с любов, ентусиазъм и кураж.",
+    "text": "Казвам се Мария Дичева и никога не излизам от вкъщи без усмивка. Истинското ми приключение започна в Индия, на брега на Ганг, в подножието на Хималаите. Там превърнах хобито си в професия — а днес предавам наученото на всеки, който е готов да го приеме.",
+    "numbers": [
+      [
+        "13",
+        "+",
+        "години преподаване"
+      ],
+      [
+        "500",
+        "",
+        "часа TTC в Индия"
+      ],
+      [
+        "д-р",
+        "",
+        "по педагогика на детската йога, НСА"
+      ],
+      [
+        "YAI",
+        "",
+        "официален член и посланик"
+      ]
+    ]
+  },
+  "courses": [
+    {
+      "eyebrow": "200 · 300 · 500 часа",
+      "title": "Йога инструктор",
+      "text": "Един месец онлайн, понеделник–петък, 18:00–21:00. Международен сертификат от Yoga Alliance International India.",
+      "price_label": "Пълен курс",
+      "price": "1400 €",
+      "image": "/wp-content/gallery/india-2019/IMG_2791.jpeg",
+      "link": "курсове-за-йога-инструктори-200-300-или-500-час"
+    },
+    {
+      "eyebrow": "Не се изисква опит",
+      "title": "Детска йога",
+      "text": "Игри, приказки, дишане и емоции — как да водиш йога за деца с увереност и радост.",
+      "price_label": "Нов поток",
+      "price": "всеки месец",
+      "image": "/wp-content/gallery/yoga-for-children/IMG_2333.jpeg",
+      "link": "курсове-за-инструктори-по-детска-йога-20"
+    },
+    {
+      "eyebrow": "100 часа",
+      "title": "Медитация",
+      "text": "Задълбочена практика и методика за преподаване на медитация — за инструктори и практикуващи.",
+      "price_label": "Курс",
+      "price": "700 €",
+      "image": "/wp-content/gallery/random-images/DSC_2663.JPG",
+      "link": "курс-по-медитация-100-часа-към-yoga-alliance-international-india"
+    }
+  ],
+  "faq": [
+    [
+      "Как протича обучението за йога инструктор?",
+      "Изцяло онлайн, в продължение на един месец, от понеделник до петък между 18:00 и 21:00 ч. Всяка вечер включва пранаяма, практика и медитация."
+    ],
+    [
+      "Какъв сертификат получавам?",
+      "Международен сертификат от Yoga Alliance International India. Регистрацията в YAI е еднократна — 100 € и е валидна доживот."
+    ],
+    [
+      "Колко струва?",
+      "Пълният курс за йога инструктор е 1400 €. Курсът по медитация (100 часа) е 700 € плюс 100 € регистрация."
+    ],
+    [
+      "Какво е включено?",
+      "Освен обучението получаваш подарък — съд Нети за прочистване и книгата „Йога сутри на Патанджали“."
+    ],
+    [
+      "Има ли изпит?",
+      "Да — писмен и практически. Подготвяме се заедно през целия курс."
+    ],
+    [
+      "Нужен ли е предишен опит?",
+      "За курса по детска йога — не. За инструкторския курс са достатъчни желание и редовна лична практика."
+    ],
+    [
+      "Кога започва следващият курс?",
+      "Нов курс за инструктори стартира всеки месец. Пиши или се обади, за да провериш най-близката дата."
+    ]
+  ],
+  "categories": [
+    [
+      "courses",
+      "Курсове",
+      "🎓"
+    ],
+    [
+      "retreats",
+      "Приключения",
+      "⛰️"
+    ],
+    [
+      "herbs",
+      "Билки",
+      "🌿"
+    ],
+    [
+      "news",
+      "Новини",
+      "📣"
+    ]
+  ],
+  "albums": [
+    {
+      "dir": "india-2019",
+      "title": "Индия",
+      "path": "portfolio/Индия"
+    },
+    {
+      "dir": "random-images",
+      "title": "Йога приключения",
+      "path": "portfolio/Йога-приключения"
+    },
+    {
+      "dir": "mira-mar-06-2018",
+      "title": "Каваците 2018",
+      "path": "portfolio/mira-mar-2018"
+    },
+    {
+      "dir": "summer-trip-2017",
+      "title": "Лято 2017",
+      "path": "summer-trip-2017"
+    },
+    {
+      "dir": "yoga-for-children",
+      "title": "Йога за деца",
+      "path": "portfolio/Йога-за-деца"
+    },
+    {
+      "dir": "healthy-team-building-activities",
+      "title": "Корпоративна йога",
+      "path": "yoga-for-adults"
+    },
+    {
+      "dir": "others",
+      "title": "Още моменти",
+      "path": "gallery/moments"
+    }
+  ],
+  "redirects": {
+    "categories": "",
+    "tags": "",
+    "locations": "contact",
+    "събития": "recipes",
+    "schedule": "online-yoga",
+    "events": "recipes",
+    "events/днес": "recipes",
+    "events/месец": "recipes",
+    "events/списък": "recipes",
+    "portfolio": "gallery",
+    "portfolio/Всички-снимки": "gallery",
+    "gallery/random-images": "portfolio/Йога-приключения",
+    "gallery-yoga-practices": "portfolio/Йога-приключения",
+    "category/uncategorized": "recipes",
+    "category/yoga-adventure": "recipes#retreats",
+    "category/рецепти": "recipes#herbs"
+  },
+  "home_gallery": {
+    "tags": [
+      [
+        "india",
+        "Индия"
+      ],
+      [
+        "retreats",
+        "Природа"
+      ],
+      [
+        "sea",
+        "Море"
+      ],
+      [
+        "kids",
+        "Деца"
+      ]
+    ],
+    "photos": [
+      [
+        "/wp-content/gallery/others/IMG_2790.jpeg",
+        "Индия",
+        "india"
+      ],
+      [
+        "/wp-content/gallery/india-2019/IMG_2791.jpeg",
+        "Индия — обучение",
+        "india"
+      ],
+      [
+        "/wp-content/gallery/others/IMG_2793.jpeg",
+        "С моя учител в Индия",
+        "india"
+      ],
+      [
+        "/wp-content/gallery/others/IMG_2794.jpeg",
+        "500 TTC сертификат",
+        "india"
+      ],
+      [
+        "/wp-content/gallery/random-images/DSC_2667.JPG",
+        "Йога в гората",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/random-images/DSC3277.JPG",
+        "Рафтинг",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/random-images/DSC_0015.JPG",
+        "Зимно приключение",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/random-images/11036253_493874494111843_6906526760691605422_n.jpg",
+        "Планинско езеро",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/random-images/unspecified50.jpg",
+        "Йога на поляната",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/healthy-team-building-activities/viber_image_2021-07-12_13-29-25-919.jpg",
+        "Над язовира",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/healthy-team-building-activities/viber_image_2021-07-12_13-43-07-998.jpg",
+        "Партньорска йога",
+        "sea"
+      ],
+      [
+        "/wp-content/gallery/healthy-team-building-activities/viber_image_2021-07-12_13-43-07-796.jpg",
+        "Баланс на скалите",
+        "sea"
+      ],
+      [
+        "/wp-content/gallery/mira-mar-06-2018/IMG_3941.JPG",
+        "Каваците",
+        "sea"
+      ],
+      [
+        "/wp-content/gallery/mira-mar-06-2018/IMG_3932.JPG",
+        "Каваците",
+        "sea"
+      ],
+      [
+        "/wp-content/gallery/mira-mar-06-2018/IMG_3999.JPG",
+        "Йога сред скалите",
+        "sea"
+      ],
+      [
+        "/wp-content/gallery/others/IMG_2799.jpeg",
+        "Морето",
+        "sea"
+      ],
+      [
+        "/wp-content/gallery/yoga-for-children/IMG_2333.jpeg",
+        "Детска йога",
+        "kids"
+      ],
+      [
+        "/wp-content/uploads/2017/07/yoga-kids.jpg",
+        "Детска йога",
+        "kids"
+      ],
+      [
+        "/wp-content/uploads/2017/09/yoga5.jpg",
+        "Баланс край езерото",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/random-images/IMG_1594.jpeg",
+        "Планина",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/summer-trip-2017/IMG_7437.JPG",
+        "Лято 2017",
+        "retreats"
+      ],
+      [
+        "/wp-content/gallery/random-images/DSC3395.JPG",
+        "Рафтинг",
+        "retreats"
+      ]
+    ]
+  }
+}
