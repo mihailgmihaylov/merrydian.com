@@ -22,7 +22,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT, SITE = ROOT / 'content', ROOT / 'site'
-STATIC_DIRS = {'assets', 'wp-content', '_proto'}
+STATIC_DIRS = {'assets', 'wp-content'}
 CFG = json.loads((CONTENT / 'site.json').read_text(encoding='utf-8'))
 MONTHS = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември']
 CATS = {c[0]: c for c in CFG['categories']}

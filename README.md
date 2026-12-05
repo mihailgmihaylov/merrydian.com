@@ -1,7 +1,9 @@
 # merrydian.com
 
-Website of MerryDiAn Yoga & Health (formerly WordPress), served from GitHub Pages as a
-static site. No database, server code, accounts or tracking.
+Website of **MerryDiAn Yoga & Health** — yoga courses, retreats, online classes and a journal.
+
+The site is static: pages are generated from the files in `content/` and published with
+GitHub Pages. There is no database, server code, user accounts or tracking.
 
 ## Layout
 
@@ -11,12 +13,12 @@ static site. No database, server code, accounts or tracking.
 | `content/posts/` | Journal posts ("Дневник"), one HTML file each. |
 | `content/pages/` | Regular pages (За мен, Онлайн йога, Курсове …). |
 | `content/events/` | Past events, listed in the journal. |
-| `content/redirects.json` | Old addresses that now point to another page. |
+| `content/redirects.json` | Short or retired addresses that point to another page. |
 | `tools/build_site.py` | Generates every page of `site/` from `content/` (Python 3, no packages needed). |
+| `tools/make_thumbs.py` | Creates the small WebP versions of photos (needs Pillow). |
 | `site/assets/` | Design: `style.css` (colours are variables at the top), `app.js`, self-hosted fonts (Prata, Inter). |
 | `site/wp-content/` | Photos. Gallery albums are the folders in `site/wp-content/gallery/`. |
 | `.github/workflows/pages.yml` | On every push to `main`: runs the build and publishes `site/`. |
-| `tools/build_static.py`, `tools/extract_content.py` | One-time importers used for the WordPress migration (not needed day to day). |
 
 ## Editing
 
@@ -43,9 +45,8 @@ Each file in `content/posts` and `content/pages` starts with a small settings bl
 * **Prices, FAQ, course cards, hero photos, contacts:** edit `content/site.json`.
 * **New photos:** add them (gallery photos to a folder in `site/wp-content/gallery/`), then run
   `pip install Pillow && python3 tools/make_thumbs.py`. It makes small WebP versions
-  (720 px for gallery photos, 1400 px for header/hero photos) that pages load instead of the
-  full-size originals.
-  New albums are listed under `"albums"` in `content/site.json`.
+  (720 px for gallery photos, 1400 px for header photos) that pages load instead of the
+  full-size originals. New albums are listed under `"albums"` in `content/site.json`.
 
 Push to `main` and the site is rebuilt and published automatically. To see it locally first:
 
@@ -61,26 +62,23 @@ python3 tools/build_site.py && python3 -m http.server -d site 8000
 * Bottom navigation bar on phones.
 * Translation into English, German, French and Greek via Google Translate. Nothing is loaded from
   Google until a visitor picks a language. The list is `"languages"` in `content/site.json`.
-* Every old WordPress address still works (redirects to the matching new page).
+* Contact form that delivers messages by e-mail.
 
-## One-time setup
+## Setup
 
-1. **Contact form:** messages go through [Web3Forms](https://web3forms.com). The access key is
-   `"web3forms_key"` in `content/site.json` (it is meant to be public). To send messages to a
-   different address, create a new key there and replace it.
+1. **Contact form:** messages go through [Web3Forms](https://web3forms.com) to the inbox the
+   access key was created with. The key is `"web3forms_key"` in `content/site.json` (it is meant
+   to be public). To receive messages elsewhere, create a new key and replace it.
 2. **GitHub Pages:** repository *Settings → Pages → Build and deployment → Source: GitHub Actions*.
-3. **Custom domain:** *Settings → Pages → Custom domain* → `merrydian.com`, then point DNS:
+3. **Domain:** *Settings → Pages → Custom domain* → `merrydian.com`, with DNS:
    * apex `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    * `www` `CNAME` → `<github-user>.github.io`
-   Enable *Enforce HTTPS* once the certificate is issued.
 
-Links inside the site are relative, so it also works under
-`https://<github-user>.github.io/merrydian.com/` before the domain is moved.
+   Enable *Enforce HTTPS* once the certificate is issued.
 
 ## Privacy and security
 
-* All images had their metadata (EXIF/XMP, including GPS) removed during the migration;
-  previews are generated without metadata.
+* Photos are published without metadata (EXIF/XMP, including GPS).
 * No analytics, cookies or third-party scripts are loaded by default. Google Translate loads
   only after a visitor chooses another language; YouTube videos use `youtube-nocookie.com`.
 * Every page sets a Content-Security-Policy: scripts, styles, images and fonts only from the
