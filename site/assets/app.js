@@ -104,32 +104,73 @@
   }), { threshold: 0.12 });
   $$('.rv').forEach(el => io.observe(el));
 
-  /* ---------- breathing exercise ---------- */
+  /* ---------- breathing exercise: inhale / hold / exhale, optional sound ---------- */
   const orb = $('[data-orb]');
   if (orb) {
     const label = $('[data-orb-label]'), count = $('[data-orb-count]'), btn = $('[data-orb-btn]');
-    let timer = null, tick = null, breaths = 0;
-    const phase = inhale => {
-      orb.classList.toggle('in', inhale);
-      label.textContent = inhale ? 'вдишай' : 'издишай';
-      let s = 4;
-      count.textContent = `· ${s} ·`;
-      clearInterval(tick);
-      tick = setInterval(() => { s -= 1; if (s > 0) count.textContent = `· ${s} ·`; else clearInterval(tick); }, 1000);
+    const soundBtn = $('[data-sound]'), modes = $$('[data-breath]');
+    // the words live in the page (visually hidden), so Google Translate translates them too
+    const t = k => { const el = $(`[data-t="${k}"]`); return el ? el.textContent.trim() : k; };
+    let rhythm = [4, 4, 8], running = false, timer = null, sound = true, ctx = null;
+    try { sound = localStorage.getItem('md-breath-sound') !== 'off'; } catch (e) {}
+    const showSound = () => soundBtn && soundBtn.setAttribute('aria-pressed', sound);
+    showSound();
+    const beep = (freq, dur = 0.08, vol = 0.12) => {
+      if (!sound) return;
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        const o = ctx.createOscillator(), g = ctx.createGain(), now = ctx.currentTime;
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        o.connect(g).connect(ctx.destination); o.start(now); o.stop(now + dur + 0.02);
+      } catch (e) {}
     };
+    const TONE = { in: 660, hold: 520, out: 392 };
     const stop = msg => {
-      clearInterval(timer); clearInterval(tick); timer = null;
-      orb.classList.remove('in'); label.textContent = 'готов?'; count.textContent = msg || ''; btn.textContent = 'Започни';
+      running = false; clearTimeout(timer);
+      orb.style.transitionDuration = ''; orb.classList.remove('in');
+      label.textContent = t('ready'); count.textContent = msg || ''; btn.textContent = t('start');
+    };
+    const run = () => {
+      const cycles = rhythm[0] >= 5 ? 6 : 8;   // about two minutes either way
+      const phases = [['in', rhythm[0]], ['hold', rhythm[1]], ['out', rhythm[2]]];
+      let cycle = 0, p = 0, left = 0;
+      const startPhase = () => {
+        const [name, secs] = phases[p];
+        left = secs;
+        if (name !== 'hold') { orb.style.transitionDuration = reduce ? '0s' : secs + 's'; orb.classList.toggle('in', name === 'in'); }
+        label.textContent = t(name);
+        beep(TONE[name], 0.35, 0.16);
+        count.textContent = `· ${left} ·`;
+        timer = setTimeout(tick, 1000);
+      };
+      const tick = () => {
+        if (!running) return;
+        left -= 1;
+        if (left > 0) { count.textContent = `· ${left} ·`; beep(880, 0.06, 0.07); timer = setTimeout(tick, 1000); return; }
+        p = (p + 1) % phases.length;
+        if (p === 0 && ++cycle >= cycles) { beep(523, 0.6, 0.14); return stop(t('done')); }
+        startPhase();
+      };
+      startPhase();
     };
     btn.addEventListener('click', () => {
-      if (timer) return stop();
-      let inhale = true; breaths = 0;
-      phase(inhale); btn.textContent = 'Спри';
-      timer = setInterval(() => {
-        inhale = !inhale;
-        if (inhale && ++breaths >= 8) return stop('Браво. Една минута само за теб 🙏');
-        phase(inhale);
-      }, 4000);
+      if (running) return stop();
+      running = true; btn.textContent = t('stop');
+      run();
+    });
+    modes.forEach(m => m.addEventListener('click', () => {
+      rhythm = m.dataset.breath.split(',').map(Number);
+      modes.forEach(x => x.setAttribute('aria-pressed', x === m));
+      if (running) { stop(); running = true; btn.textContent = t('stop'); run(); }
+    }));
+    soundBtn && soundBtn.addEventListener('click', () => {
+      sound = !sound; showSound();
+      try { localStorage.setItem('md-breath-sound', sound ? 'on' : 'off'); } catch (e) {}
+      if (sound) beep(660, 0.12, 0.12);
     });
   }
 

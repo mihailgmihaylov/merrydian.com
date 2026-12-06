@@ -21,12 +21,12 @@
 <link rel="icon" href="wp-content/uploads/2018/05/cropped-om-light-1-192x192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="wp-content/uploads/2018/05/cropped-om-light-1-180x180.png">
 <link rel="preload" href="assets/fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=90335b2568">
+<link rel="stylesheet" href="assets/style.css?v=fb9f57ae01">
 </head>
 <body class="home">
 <a class="skip" href="#main">Към съдържанието</a>
 <header class="top" id="top">
-  <a class="logo notranslate" translate="no" href="./" aria-label="MerryDiAn — начало"><img class="logo-badge" src="assets/img/wyf-badge.webp" width="40" height="40" alt="">Merry<span>DiAn</span></a>
+  <a class="logo notranslate" translate="no" href="./" aria-label="MerryDiAn — начало"><img class="logo-badge" src="assets/img/wyf-badge.webp" width="40" height="40" alt="">Merry<span class="di">Di</span><span class="an">An</span></a>
   <nav class="mainnav" aria-label="Основно меню"><a href="about/">За мен</a><a href="my-services/">Практики</a><a href="yoga-courses/">Курсове</a><a href="recipes/">Дневник</a><a href="gallery/">Галерия</a><a href="contact/">Контакт</a></nav>
   <div class="tools">
     <a class="fed-btn notranslate" translate="no" href="https://www.worldyogafederation.us/" rel="noopener">World Yoga Federation</a>
@@ -85,7 +85,7 @@
       <div class="price"><span>Нов поток</span><b>всеки месец</b></div></a><a class="course rv" href="%D0%BA%D1%83%D1%80%D1%81-%D0%BF%D0%BE-%D0%BC%D0%B5%D0%B4%D0%B8%D1%82%D0%B0%D1%86%D0%B8%D1%8F-100-%D1%87%D0%B0%D1%81%D0%B0-%D0%BA%D1%8A%D0%BC-yoga-alliance-international-india/">
       <img src="wp-content/gallery/random-images/DSC_2663.JPG" srcset="wp-content/gallery/random-images/m/DSC_2663.webp 720w, wp-content/gallery/random-images/DSC_2663.JPG 800w" sizes="(max-width: 900px) 92vw, 400px" width="800" height="533" alt="" loading="lazy" decoding="async">
       <div class="eyebrow">100 часа</div><h3>Медитация</h3><p>Задълбочена практика и методика за преподаване на медитация — за инструктори и практикуващи.</p>
-      <div class="price"><span>Курс</span><b>700 €</b></div></a></div>
+      <div class="price"><span>Курс, 10 дни</span><b>1000 €</b></div></a></div>
   </div>
 </section>
 
@@ -93,10 +93,19 @@
   <div class="wrap">
     <div class="eyebrow">Пауза</div>
     <h2>Поеми една минута за себе си</h2>
-    <p>Ритъм 4–4: вдишай, докато кръгът расте, издишай, докато се свива.</p>
+    <p>Вдишай, докато кръгът расте, задръж дъха, после издишай бавно, докато се свива. Избери ритъм:</p>
+    <div class="modes" role="group" aria-label="Ритъм на дишане">
+      <button type="button" data-breath="4,4,8" aria-pressed="true"><b class="notranslate" translate="no">4 · 4 · 8</b><small>за начинаещи</small></button>
+      <button type="button" data-breath="5,5,10" aria-pressed="false"><b class="notranslate" translate="no">5 · 5 · 10</b><small>за напреднали</small></button>
+    </div>
     <div class="orb-box" aria-hidden="true"><div class="orb" data-orb></div><div class="orb-label" data-orb-label>готов?</div></div>
     <div class="count" data-orb-count aria-live="polite"></div>
-    <button class="btn" type="button" data-orb-btn>Започни</button>
+    <div class="breath-btns">
+      <button class="btn" type="button" data-orb-btn>Започни</button>
+      <button class="iconbtn" type="button" data-sound aria-pressed="true" aria-label="Звук"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 5M22 9l-5 5"/></svg></button>
+    </div>
+    <p class="breath-note">Със звук: кратък сигнал на всяка секунда и различен тон при всяка смяна.</p>
+    <div class="vh" aria-hidden="true"><div data-t="ready">готов?</div><div data-t="in">вдишай</div><div data-t="hold">задръж</div><div data-t="out">издишай</div><div data-t="start">Започни</div><div data-t="stop">Спри</div><div data-t="done">Браво! Няколко минути само за теб 🙏</div></div>
   </div>
 </section>
 
@@ -116,7 +125,7 @@
   <div class="card-body">
     <div class="meta"><span class="chip">🎓 Курсове</span><time datetime="2026-10-04">4 октомври 2026</time></div>
     <h3>Курсове за йога инструктори- 200/ 300 или 500 часа</h3>
-    <p>✨ Индия идва при теб: Твоето преобразяващо пътешествие към това да станеш Йога инструктор започва тук! ✨ Привет, приятелю! Наричам те така, защото знам точно какво чувстваш в този момент. Щом си на тази страница, ти…</p>
+    <p>✨ Индия идва при теб: Твоето преобразяващо пътешествие към това да станеш йога инструктор започва тук! Предстоящи начални дати: 13.01., 10.02., 01.03., 14.04., 10.05. и 02.06.2027 г.…</p>
   </div>
 </a><a class="card" href="%D0%A1%D1%82%D0%B0%D0%BD%D0%B8-%D0%B9%D0%BE%D0%B3%D0%B0-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%BE%D1%80/" data-cat="courses">
   <div class="card-img"><img src="wp-content/uploads/2026/04/IMG_0568-2027.jpeg" width="1320" height="692" alt="" loading="lazy" decoding="async"></div>
@@ -172,7 +181,7 @@
   <div class="card-body">
     <div class="meta"><span class="chip">🎓 Курсове</span><time datetime="2024-09-09">9 септември 2024</time></div>
     <h3>Курс по Медитация-100 часа към „Yoga Alliance International India“</h3>
-    <p>🪷 Ако вече си инструктор по йога и искаш да надградиш себе си с нови знания и умения, които да споделиш с твоите последователи, то този курс е именно за теб. 🪷 За медитацията се говори в цял свят. Тя не е просто мода ,…</p>
+    <p>🪷 Ако вече си инструктор по йога и искаш да надградиш себе си с нови знания и умения, които да споделиш с твоите последователи, то този курс е именно за теб. Цена: 1000 евро + 100 евро доживотна регистрация, 10 дни онлайн.…</p>
   </div>
 </a><a class="card" href="%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BD%D0%B0-%D0%B9%D0%BE%D0%B3%D0%B0-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%BE%D1%80%D0%B8-300-%D1%87%D0%B0%D1%81%D0%B0-%D0%BF%D0%BE-y/" data-cat="courses">
   <div class="card-img"><img src="wp-content/uploads/2024/06/500-CYS-Certified-Member-Badge-World-Yoga-FederatioN.png" srcset="wp-content/uploads/2024/06/500-CYS-Certified-Member-Badge-World-Yoga-FederatioN-300x294.png 300w, wp-content/uploads/2024/06/500-CYS-Certified-Member-Badge-World-Yoga-FederatioN-350x343.png 350w, wp-content/uploads/2024/06/500-CYS-Certified-Member-Badge-World-Yoga-FederatioN.png 417w" sizes="(max-width: 700px) 92vw, 380px" width="417" height="409" alt="" loading="lazy" decoding="async"></div>
@@ -203,7 +212,7 @@
 <section class="sec" id="faq">
   <div class="wrap faq">
     <div class="rv"><div class="eyebrow">Въпроси</div><h2>Всичко, което искаш да знаеш</h2><p class="muted">Не намираш отговор? <a href="tel:+359897776799">Обади ми се</a> или виж <a href="faq/">всички въпроси</a>.</p></div>
-    <div class="rv"><details open><summary>Как протича обучението за йога инструктор?</summary><p>Изцяло онлайн, в продължение на един месец, от понеделник до петък между 18:00 и 21:00 ч. Всяка вечер включва пранаяма, практика и медитация.</p></details><details><summary>Какъв сертификат получавам?</summary><p>Международен сертификат от Yoga Alliance International India. Регистрацията в YAI е еднократна — 100 € и е валидна доживот.</p></details><details><summary>Колко струва?</summary><p>Пълният курс за йога инструктор е 1400 €. Курсът по медитация (100 часа) е 700 € плюс 100 € регистрация.</p></details><details><summary>Какво е включено?</summary><p>Освен обучението получаваш подарък — съд Нети за прочистване и книгата „Йога сутри на Патанджали“.</p></details><details><summary>Има ли изпит?</summary><p>Да — писмен и практически. Подготвяме се заедно през целия курс.</p></details><details><summary>Нужен ли е предишен опит?</summary><p>За курса по детска йога — не. За инструкторския курс са достатъчни желание и редовна лична практика.</p></details></div>
+    <div class="rv"><details open><summary>Как протича обучението за йога инструктор?</summary><p>Изцяло онлайн, в продължение на един месец, от понеделник до петък между 18:00 и 21:00 ч. Всяка вечер включва пранаяма, практика и медитация.</p></details><details><summary>Какъв сертификат получавам?</summary><p>Международен сертификат от Yoga Alliance International India. Регистрацията в YAI е еднократна — 100 € и е валидна доживот.</p></details><details><summary>Колко струва?</summary><p>Пълният курс за йога инструктор е 1400 €. Курсът по медитация (100 часа, 10 дни онлайн) е 1000 € плюс 100 € регистрация.</p></details><details><summary>Какво е включено?</summary><p>Освен обучението получаваш подарък — съд Нети за прочистване и книгата „Йога сутри на Патанджали“.</p></details><details><summary>Има ли изпит?</summary><p>Да — писмен и практически. Подготвяме се заедно през целия курс.</p></details><details><summary>Нужен ли е предишен опит?</summary><p>За курса по детска йога — не. За инструкторския курс са достатъчни желание и редовна лична практика.</p></details></div>
   </div>
 </section>
 
@@ -220,7 +229,7 @@
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="logo notranslate" translate="no" href="./"><img class="logo-badge" src="assets/img/wyf-badge.webp" width="40" height="40" alt="">Merry<span>DiAn</span></a>
+      <a class="logo notranslate" translate="no" href="./"><img class="logo-badge" src="assets/img/wyf-badge.webp" width="40" height="40" alt="">Merry<span class="di">Di</span><span class="an">An</span></a>
       <p>Йога, здраве и начин на живот с д-р Мария Дичева. Член на World Yoga Federation и официален посланик на Yoga Alliance International India.</p>
       <a class="fed-logo" href="https://www.worldyogafederation.us/" rel="noopener" aria-label="World Yoga Federation"><img src="assets/img/wyf-logo.webp" width="220" height="81" alt="World Yoga Federation" loading="lazy"></a>
     </div>
@@ -242,6 +251,6 @@
   <button class="iconbtn lb-next" type="button" data-lb="next" aria-label="Следваща"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </dialog>
 <div id="gt-el" hidden></div>
-<script src="assets/app.js?v=5acf6b4717" defer></script>
+<script src="assets/app.js?v=554046fce6" defer></script>
 </body>
 </html>

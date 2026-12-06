@@ -8,7 +8,7 @@
 
 :root {
   --bg: #f5faf7; --surface: #ffffff; --tint: #e6f3ed; --ink: #10302a; --muted: #4f6b64; --line: #10302a1c;
-  --accent: #0d8a79; --accent-2: #12a891; --on-accent: #ffffff; --coral: #ff7f5c; --peach: #ffb38a; --sun: #ffc85c;
+  --accent: #0d8a79; --accent-2: #12a891; --on-accent: #ffffff; --coral: #ff7f5c; --red: #d22b3a; --peach: #ffb38a; --sun: #ffc85c;
   --shadow: 0 1px 2px #10302a0f, 0 14px 34px -18px #10302a40;
   --serif: "Prata", Georgia, serif; --sans: "Inter", system-ui, -apple-system, sans-serif;
   --pad: clamp(20px, 5vw, 56px); --r: 22px; --tab-h: 0px;
@@ -17,13 +17,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1c1a; --surface: #112926; --tint: #0f2421; --ink: #e8f5f0; --muted: #9fbfb7; --line: #ffffff1a;
-    --accent: #4fd1b8; --accent-2: #7de3cf; --on-accent: #052019; --coral: #ff9474; --peach: #ffbf9c; --sun: #ffd27a;
+    --accent: #4fd1b8; --accent-2: #7de3cf; --on-accent: #052019; --coral: #ff9474; --red: #ff6a6f; --peach: #ffbf9c; --sun: #ffd27a;
     --shadow: 0 1px 2px #0005, 0 18px 40px -20px #000c; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0b1c1a; --surface: #112926; --tint: #0f2421; --ink: #e8f5f0; --muted: #9fbfb7; --line: #ffffff1a;
-  --accent: #4fd1b8; --accent-2: #7de3cf; --on-accent: #052019; --coral: #ff9474; --peach: #ffbf9c; --sun: #ffd27a;
+  --accent: #4fd1b8; --accent-2: #7de3cf; --on-accent: #052019; --coral: #ff9474; --red: #ff6a6f; --peach: #ffbf9c; --sun: #ffd27a;
   --shadow: 0 1px 2px #0005, 0 18px 40px -20px #000c; color-scheme: dark;
 }
 
@@ -70,8 +70,10 @@ p { text-wrap: pretty; }
 .top.solid, .solid-top .top { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 .top.solid .iconbtn, .solid-top .top .iconbtn { background: var(--surface); border-color: var(--line); color: var(--ink); }
 .logo { font-family: var(--serif); font-size: 1.4rem; text-decoration: none; white-space: nowrap; }
-.logo span { color: var(--peach); }
-.top.solid .logo span, .solid-top .top .logo span, .foot .logo span { color: var(--coral); }
+.logo .di { color: #5fe3c9; }
+.logo .an { color: #ff5d64; }
+.top.solid .logo .di, .solid-top .top .logo .di, .foot .logo .di { color: var(--accent); }
+.top.solid .logo .an, .solid-top .top .logo .an, .foot .logo .an { color: var(--red); }
 .mainnav { display: none; gap: 26px; margin-left: auto; font-size: .9rem; }
 .mainnav a { text-decoration: none; opacity: .85; padding: 6px 0; border-bottom: 2px solid transparent; }
 .mainnav a:hover, .mainnav a[aria-current] { opacity: 1; border-color: currentColor; }
@@ -194,6 +196,15 @@ dialog.menu[open] { animation: menuIn .3s ease; }
 .orb-box::after { inset: 18%; border-style: dashed; }
 .orb { width: 42%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9fff2, var(--accent-2) 45%, var(--accent)); box-shadow: 0 0 80px color-mix(in srgb, var(--accent) 55%, transparent); transition: transform 4s cubic-bezier(.45, 0, .55, 1); }
 .orb.in { transform: scale(2.2); }
+.modes { display: inline-flex; gap: 6px; margin-top: 22px; padding: 5px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
+.modes button { display: grid; gap: 1px; border: 0; border-radius: 99px; padding: 8px 18px; background: none; color: var(--ink); cursor: pointer; font: 600 .9rem var(--sans); transition: background .2s, color .2s; }
+.modes button small { font-weight: 500; font-size: .7rem; opacity: .75; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.breath-btns { display: flex; justify-content: center; align-items: center; gap: 10px; }
+[data-sound] .i:last-child, [data-sound][aria-pressed="false"] .i:first-child { display: none; }
+[data-sound][aria-pressed="false"] .i:last-child { display: block; }
+.breathe .breath-note { font-size: .8rem; margin-top: 14px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .orb-label { position: absolute; font: 400 1.5rem var(--serif); color: #06251f; pointer-events: none; }
 .count { font: 600 .82rem var(--sans); letter-spacing: .2em; color: var(--muted); min-height: 1.3em; margin-bottom: 18px; }
 

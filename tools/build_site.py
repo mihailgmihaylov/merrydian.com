@@ -199,6 +199,8 @@ def icon(name, size=22):
         'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
         'left': '<path d="M15 6l-6 6 6 6"/>',
         'right': '<path d="M9 6l6 6-6 6"/>',
+        'sound': '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+        'mute': '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 5M22 9l-5 5"/>',
     }
     return (f'<svg class="i" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name]}</svg>')
@@ -300,7 +302,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <body class="{'home' if home else ''}{' solid-top' if solid else ''}">
 <a class="skip" href="#main">Към съдържанието</a>
 <header class="top" id="top">
-  <a class="logo notranslate" translate="no" href="{pg.link('')}" aria-label="MerryDiAn — начало">{badge}Merry<span>DiAn</span></a>
+  <a class="logo notranslate" translate="no" href="{pg.link('')}" aria-label="MerryDiAn — начало">{badge}Merry<span class="di">Di</span><span class="an">An</span></a>
   <nav class="mainnav" aria-label="Основно меню">{nav}</nav>
   <div class="tools">
     {fed_btn}
@@ -326,7 +328,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="logo notranslate" translate="no" href="{pg.link('')}">{badge}Merry<span>DiAn</span></a>
+      <a class="logo notranslate" translate="no" href="{pg.link('')}">{badge}Merry<span class="di">Di</span><span class="an">An</span></a>
       <p>Йога, здраве и начин на живот с д-р Мария Дичева. Член на World Yoga Federation и официален посланик на Yoga Alliance International India.</p>
       <a class="fed-logo" href="{fed["url"]}" rel="noopener" aria-label="{esc(fed["name"])}"><img src="{pg.asset("/assets/img/wyf-logo.webp")}" width="220" height="81" alt="{esc(fed["name"])}" loading="lazy"></a>
     </div>
@@ -475,10 +477,19 @@ def build_home():
   <div class="wrap">
     <div class="eyebrow">Пауза</div>
     <h2>Поеми една минута за себе си</h2>
-    <p>Ритъм 4–4: вдишай, докато кръгът расте, издишай, докато се свива.</p>
+    <p>Вдишай, докато кръгът расте, задръж дъха, после издишай бавно, докато се свива. Избери ритъм:</p>
+    <div class="modes" role="group" aria-label="Ритъм на дишане">
+      <button type="button" data-breath="4,4,8" aria-pressed="true"><b class="notranslate" translate="no">4 · 4 · 8</b><small>за начинаещи</small></button>
+      <button type="button" data-breath="5,5,10" aria-pressed="false"><b class="notranslate" translate="no">5 · 5 · 10</b><small>за напреднали</small></button>
+    </div>
     <div class="orb-box" aria-hidden="true"><div class="orb" data-orb></div><div class="orb-label" data-orb-label>готов?</div></div>
     <div class="count" data-orb-count aria-live="polite"></div>
-    <button class="btn" type="button" data-orb-btn>Започни</button>
+    <div class="breath-btns">
+      <button class="btn" type="button" data-orb-btn>Започни</button>
+      <button class="iconbtn" type="button" data-sound aria-pressed="true" aria-label="Звук">{icon('sound', 20)}{icon('mute', 20)}</button>
+    </div>
+    <p class="breath-note">Със звук: кратък сигнал на всяка секунда и различен тон при всяка смяна.</p>
+    <div class="vh" aria-hidden="true"><div data-t="ready">готов?</div><div data-t="in">вдишай</div><div data-t="hold">задръж</div><div data-t="out">издишай</div><div data-t="start">Започни</div><div data-t="stop">Спри</div><div data-t="done">Браво! Няколко минути само за теб 🙏</div></div>
   </div>
 </section>
 
