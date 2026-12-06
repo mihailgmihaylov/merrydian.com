@@ -365,3 +365,18 @@ body { top: 0 !important; position: static !important; }
 .mainnav a, .btn { white-space: nowrap; }
 @media (min-width: 1000px) and (max-width: 1199px) { .top { gap: 14px; } .mainnav { gap: 16px; font-size: .86rem; } }
 .h-captcha { min-height: 78px; }
+
+/* ---------- videos ---------- */
+.sec-head .muted { max-width: 46ch; margin-top: 12px; }
+.vcard { margin: 0; }
+.vbox { position: relative; border-radius: 18px; overflow: hidden; background: #0d1512; aspect-ratio: 9 / 16; box-shadow: 0 10px 30px -18px rgba(0,0,0,.45); }
+.vcard.wide .vbox { aspect-ratio: 16 / 9; }
+.vbox video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0d1512; }
+.vdur { position: absolute; top: 10px; right: 10px; z-index: 1; padding: 3px 9px; border-radius: 99px; background: rgba(0,0,0,.55); color: #fff; font: 600 .72rem var(--sans); pointer-events: none; }
+.vcard figcaption { padding: 12px 4px 0; }
+.vcard h3 { font-size: 1.12rem; }
+.vcard p { margin: 4px 0 0; font-size: .9rem; color: var(--muted); }
+.vrow { display: grid; grid-auto-flow: column; grid-auto-columns: min(72vw, 250px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+.vrow .vcard { scroll-snap-align: start; }
+.vgrid { display: grid; gap: 26px 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); align-items: start; }
+@media (min-width: 620px) { .vgrid .vcard.wide { grid-column: span 2; } }

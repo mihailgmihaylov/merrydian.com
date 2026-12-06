@@ -174,6 +174,12 @@
     });
   }
 
+  /* ---------- videos: one at a time ---------- */
+  document.addEventListener('play', e => {
+    if (e.target.tagName !== 'VIDEO') return;
+    $$('video').forEach(v => { if (v !== e.target && !v.paused) v.pause(); });
+  }, true);
+
   /* ---------- category chips ---------- */
   $$('.chips[data-filter]').forEach(bar => {
     const box = document.getElementById(bar.dataset.filter);

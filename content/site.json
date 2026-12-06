@@ -4,7 +4,10 @@
   "description": "Йога, здраве и начин на живот с д-р Мария Дичева — обучения за йога инструктори с международен сертификат, онлайн практики, детска йога и йога приключения.",
   "phone": "+359 897 77 67 99",
   "email": "office@merrydian.com",
-  "federation": {"name": "World Yoga Federation", "url": "https://www.worldyogafederation.us/"},
+  "federation": {
+    "name": "World Yoga Federation",
+    "url": "https://www.worldyogafederation.us/"
+  },
   "facebook": "https://www.facebook.com/MerrydiAnYoga/",
   "hcaptcha_sitekey": "50b2fe65-b00b-4b9e-ad62-3ba471098be2",
   "web3forms_key": "a77411f1-78f8-4724-9c11-ede57ce70348",
@@ -256,6 +259,16 @@
   ],
   "albums": [
     {
+      "dir": "nature-2026",
+      "title": "Йога сред природата",
+      "path": "portfolio/Йога-сред-природата"
+    },
+    {
+      "dir": "graduates",
+      "title": "Нашите инструктори",
+      "path": "portfolio/Нашите-инструктори"
+    },
+    {
       "dir": "india-2019",
       "title": "Индия",
       "path": "portfolio/Индия"
@@ -312,6 +325,14 @@
   "home_gallery": {
     "tags": [
       [
+        "mountains",
+        "Планини"
+      ],
+      [
+        "graduates",
+        "Инструктори"
+      ],
+      [
         "india",
         "Индия"
       ],
@@ -329,6 +350,56 @@
       ]
     ],
     "photos": [
+      [
+        "/wp-content/gallery/nature-2026/08-malyovitsa-vrah.jpg",
+        "Връх Мальовица, 2729 м",
+        "mountains"
+      ],
+      [
+        "/wp-content/gallery/graduates/13-na-plazha-s-sertifikati.jpg",
+        "Новите инструктори на плажа",
+        "graduates"
+      ],
+      [
+        "/wp-content/gallery/nature-2026/01-melnishki-piramidi.jpg",
+        "Мелнишките пирамиди",
+        "mountains"
+      ],
+      [
+        "/wp-content/gallery/nature-2026/11-rila-natarajasana.jpg",
+        "Натараджасана над Рилските езера",
+        "mountains"
+      ],
+      [
+        "/wp-content/gallery/graduates/07-nashite-instruktori-kolazh.jpg",
+        "Нашите инструктори",
+        "graduates"
+      ],
+      [
+        "/wp-content/gallery/nature-2026/15-meditatsiya-v-pesachnata-peshtera.jpg",
+        "Медитация в пясъчната пещера",
+        "sea"
+      ],
+      [
+        "/wp-content/gallery/nature-2026/02-retreat-v-planinata.jpg",
+        "Ретрийт в планината",
+        "mountains"
+      ],
+      [
+        "/wp-content/gallery/graduates/05-toshka-sertifikat.jpg",
+        "Сертификат 200 часа",
+        "graduates"
+      ],
+      [
+        "/wp-content/gallery/nature-2026/10-rilsko-ezero-natarajasana.jpg",
+        "Край Рилските езера",
+        "mountains"
+      ],
+      [
+        "/wp-content/gallery/nature-2026/12-belintash.jpg",
+        "Белинташ",
+        "mountains"
+      ],
       [
         "/wp-content/gallery/others/IMG_2790.jpeg",
         "Индия",
@@ -441,5 +512,73 @@
       ]
     ]
   },
-  "end_image": "/wp-content/gallery/random-images/DSC_2663.JPG"
+  "end_image": "/wp-content/gallery/random-images/DSC_2663.JPG",
+  "videos": [
+    {
+      "file": "den-ot-kursa",
+      "title": "Един ден от курса за инструктори",
+      "text": "Практика и теория на плажа — 200-часовото обучение на живо.",
+      "home": true,
+      "dur": "1:31"
+    },
+    {
+      "file": "nadi-shodhana",
+      "title": "Нади шодхана",
+      "text": "Пранаяма с редуване на ноздрите — за спокойствие и баланс.",
+      "home": true,
+      "dur": "2:40"
+    },
+    {
+      "file": "dzhala-neti",
+      "title": "Джала нети край морето",
+      "text": "Пречистване на носа с каничка нети — стъпка по стъпка.",
+      "home": true,
+      "dur": "6:22"
+    },
+    {
+      "file": "uprazhneniya-za-rabotnoto-myasto",
+      "title": "Упражнения за работното място",
+      "text": "Няколко лесни упражнения за здраве и тонус през работния ден.",
+      "dur": "7:58"
+    },
+    {
+      "file": "relaksaciya-kraj-moreto",
+      "title": "Релаксация край морето",
+      "text": "Шавасана и дълбоко отпускане под звука на вълните.",
+      "dur": "6:13"
+    },
+    {
+      "file": "hibridno-obuchenie",
+      "title": "Хибридно обучение в гората",
+      "text": "Част от хибридното обучение за йога инструктори 200 часа към YAI.",
+      "home": true,
+      "dur": "1:48"
+    },
+    {
+      "file": "lekciya-na-plazha",
+      "title": "Лекция на плажа",
+      "text": "Философия, дишане и разговори — урок от курса край морето.",
+      "dur": "14:24"
+    },
+    {
+      "file": "joga-po-zalez",
+      "title": "Йога по залез",
+      "text": "Вечерна практика на кея.",
+      "dur": "2:05"
+    },
+    {
+      "file": "sertifikat-na-plazha",
+      "title": "Първи думи като инструктор",
+      "text": "Току-що получен сертификат — и много емоции.",
+      "home": true,
+      "dur": "0:36"
+    },
+    {
+      "file": "vpechatleniya-ot-kursa",
+      "title": "Впечатления от курса",
+      "text": "Велина разказва за обучението си.",
+      "home": true,
+      "dur": "0:47"
+    }
+  ]
 }

@@ -408,6 +408,22 @@ def masonry(pg, photos, id_=''):
     return f'<div class="masonry" data-lightbox{f" id={id_}" if id_ else ""}>{"".join(out)}</div>'
 
 
+def video_cards(pg, videos):
+    """Our own short films (site/media/video/<file>.mp4 + .jpg poster).
+    Nothing is downloaded until the visitor presses play."""
+    out = []
+    for v in videos:
+        base = f'/media/video/{v["file"]}'
+        w, h = img_size(base + '.jpg') or (9, 16)
+        shape = 'wide' if w > h else 'tall'
+        dur = f'<span class="vdur notranslate">{v["dur"]}</span>' if v.get('dur') else ''
+        out.append(f'''<figure class="vcard {shape}">
+  <div class="vbox">{dur}<video controls playsinline preload="none" poster="{pg.asset(base + '.jpg')}" width="{w}" height="{h}" title="{esc(v['title'])}"><source src="{pg.asset(base + '.mp4')}" type="video/mp4"></video></div>
+  <figcaption><h3>{esc(v['title'])}</h3><p>{esc(v['text'])}</p></figcaption>
+</figure>''')
+    return ''.join(out)
+
+
 def album_photos(album):
     d = SITE / 'wp-content' / 'gallery' / album['dir']
     names = sorted(f for f in listdir(d) if re.search(r'\.(jpe?g|png|webp)$', f, re.I))
@@ -509,6 +525,13 @@ def build_home():
   </div>
 </section>
 
+<section class="sec" id="video">
+  <div class="wrap">
+    <div class="sec-head rv"><div><div class="eyebrow">Видео</div><h2>Йога в движение</h2><p class="muted">Кратки филми от курсовете, практиките край морето и в планината — гледай, дишай с нас и опитай сам.</p></div><a class="link" href="{pg.link('gallery-video')}">Всички видеа {icon('arrow', 18)}</a></div>
+    <div class="vrow rv">{video_cards(pg, [v for v in CFG['videos'] if v.get('home')])}</div>
+  </div>
+</section>
+
 <section class="sec" id="faq">
   <div class="wrap faq">
     <div class="rv"><div class="eyebrow">Въпроси</div><h2>Всичко, което искаш да знаеш</h2><p class="muted">Не намираш отговор? <a href="tel:{CFG['phone'].replace(' ', '')}">Обади ми се</a> или виж <a href="{pg.link('faq')}">всички въпроси</a>.</p></div>
@@ -559,10 +582,16 @@ def build_article(item):
             related = (f'<section class="sec tint"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Още от дневника</div>'
                        f'<h2>Може да те заинтересува</h2></div><a class="link" href="{pg.link("recipes")}">Всички статии {icon("arrow", 18)}</a></div>'
                        f'<div class="cards">{"".join(card(pg, p) for p in same)}</div></div></section>')
+    if item['path'] == 'gallery-video':
+        gallery = (f'<section class="sec"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Йога в движение</div>'
+                   f'<h2>Нашите видеа</h2></div></div><div class="vgrid">{video_cards(pg, CFG["videos"])}</div></div></section>')
+        body_html = '<h2>От YouTube</h2>' + body_html
     tab = 'journal' if is_post else ('courses' if item['path'] == 'yoga-courses' else '')
+    article = f'<article class="sec"><div class="wrap prose" data-lightbox>{body_html}</div></article>'
+    if item['path'] == 'gallery-video':  # our own films first
+        article, gallery = gallery, article
     body = (page_hero(pg, item['title'], eyebrow=eyebrow, image=hero)
-            + f'<article class="sec"><div class="wrap prose" data-lightbox>{body_html}</div></article>'
-            + gallery + related + cta_band(pg))
+            + article + gallery + related + cta_band(pg))
     return pg, layout(pg, item['title'], body, desc=item.get('excerpt'), image=item.get('image'), tab=tab)
 
 
