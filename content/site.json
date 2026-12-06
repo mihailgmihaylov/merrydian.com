@@ -265,8 +265,8 @@
     },
     {
       "dir": "graduates",
-      "title": "Нашите инструктори",
-      "path": "portfolio/Нашите-инструктори"
+      "title": "Моите инструктори",
+      "path": "portfolio/Моите-инструктори"
     },
     {
       "dir": "india-2019",
@@ -320,7 +320,8 @@
     "gallery-yoga-practices": "portfolio/Йога-приключения",
     "category/uncategorized": "recipes",
     "category/yoga-adventure": "recipes#retreats",
-    "category/рецепти": "recipes#herbs"
+    "category/рецепти": "recipes#herbs",
+    "portfolio/Нашите-инструктори": "portfolio/Моите-инструктори"
   },
   "home_gallery": {
     "tags": [
@@ -372,7 +373,7 @@
       ],
       [
         "/wp-content/gallery/graduates/07-nashite-instruktori-kolazh.jpg",
-        "Нашите инструктори",
+        "Моите инструктори",
         "graduates"
       ],
       [
@@ -519,66 +520,106 @@
       "title": "Един ден от курса за инструктори",
       "text": "Практика и теория на плажа — 200-часовото обучение на живо.",
       "home": true,
-      "dur": "1:31"
+      "dur": "1:31",
+      "cat": "kurs"
     },
     {
       "file": "nadi-shodhana",
       "title": "Нади шодхана",
       "text": "Пранаяма с редуване на ноздрите — за спокойствие и баланс.",
       "home": true,
-      "dur": "2:40"
+      "dur": "2:40",
+      "cat": "dishane"
     },
     {
       "file": "dzhala-neti",
       "title": "Джала нети край морето",
       "text": "Пречистване на носа с каничка нети — стъпка по стъпка.",
       "home": true,
-      "dur": "6:22"
+      "dur": "6:22",
+      "cat": "dishane"
     },
     {
       "file": "uprazhneniya-za-rabotnoto-myasto",
       "title": "Упражнения за работното място",
       "text": "Няколко лесни упражнения за здраве и тонус през работния ден.",
-      "dur": "7:58"
+      "dur": "7:58",
+      "cat": "praktika"
     },
     {
       "file": "relaksaciya-kraj-moreto",
       "title": "Релаксация край морето",
       "text": "Шавасана и дълбоко отпускане под звука на вълните.",
-      "dur": "6:13"
+      "dur": "6:13",
+      "cat": "praktika"
     },
     {
       "file": "hibridno-obuchenie",
       "title": "Хибридно обучение в гората",
       "text": "Част от хибридното обучение за йога инструктори 200 часа към YAI.",
       "home": true,
-      "dur": "1:48"
+      "dur": "1:48",
+      "cat": "kurs"
     },
     {
       "file": "lekciya-na-plazha",
       "title": "Лекция на плажа",
       "text": "Философия, дишане и разговори — урок от курса край морето.",
-      "dur": "14:24"
+      "dur": "14:24",
+      "cat": "kurs"
     },
     {
       "file": "joga-po-zalez",
       "title": "Йога по залез",
       "text": "Вечерна практика на кея.",
-      "dur": "2:05"
+      "dur": "2:05",
+      "cat": "praktika"
     },
     {
       "file": "sertifikat-na-plazha",
       "title": "Първи думи като инструктор",
       "text": "Току-що получен сертификат — и много емоции.",
       "home": true,
-      "dur": "0:36"
+      "dur": "0:36",
+      "cat": "kurs"
     },
     {
       "file": "vpechatleniya-ot-kursa",
       "title": "Впечатления от курса",
       "text": "Велина разказва за обучението си.",
       "home": true,
-      "dur": "0:47"
+      "dur": "0:47",
+      "cat": "kurs"
     }
+  ],
+  "nav_sub": {
+    "gallery": [
+      [
+        "gallery#albums",
+        "Албуми"
+      ],
+      [
+        "gallery#photos",
+        "Всички снимки"
+      ],
+      [
+        "gallery-video",
+        "Видео галерия"
+      ]
+    ]
+  },
+  "video_cats": [
+    [
+      "kurs",
+      "От курсовете"
+    ],
+    [
+      "praktika",
+      "Практики"
+    ],
+    [
+      "dishane",
+      "Дишане и пречистване"
+    ]
   ]
 }

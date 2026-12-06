@@ -261,7 +261,15 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
     desc = EMAIL.sub(lambda e: e.group(0).replace('@', ' [at] '), desc or CFG['description'])
     canonical = CFG['url'] + '/' + (quote(pg.path) + '/' if pg.path else '')
     og = CFG['url'] + quote(image) if image else ''
-    nav = ''.join(f'<a href="{pg.link(p)}"{" aria-current=page" if p == pg.path else ""}>{esc(t)}</a>' for p, t in CFG['nav'])
+    def nav_item(p, t):
+        a = f'<a href="{pg.link(p)}"{" aria-current=page" if p == pg.path else ""}>{esc(t)}</a>'
+        sub = CFG.get('nav_sub', {}).get(p)
+        if not sub:
+            return a
+        links = ''.join(f'<a href="{pg.link(sp)}">{esc(st)}</a>' for sp, st in sub)
+        return f'<div class="navdd">{a}<div class="dd"><div class="dd-in">{links}</div></div></div>'
+    nav = ''.join(nav_item(p, t) for p, t in CFG['nav'])
+    menu_gallery = ''.join(f'<a href="{pg.link(p)}">{esc(t)}</a>' for p, t in CFG.get('nav_sub', {}).get('gallery', []))
     langs = ''.join(f'<button type="button" data-lang="{c}"><b>{s}</b> {esc(n)}</button>' for c, s, n in CFG['languages'])
     tabs = ''.join(
         f'<a href="{pg.link(p)}"{" class=on" if k == tab else ""}>{icon(k)}<span>{esc(t)}</span></a>'
@@ -320,6 +328,7 @@ def layout(pg, title, body, *, desc=None, image=None, tab='', home=False, solid=
   {fed_btn}
   <nav class="menu-main">{menu_links}</nav>
   <div class="menu-sub"><div class="eyebrow">Практики</div>{menu_practices}</div>
+  <div class="menu-sub"><div class="eyebrow">Галерия</div>{menu_gallery}</div>
   <div class="menu-contact"><a href="{phone_href}">{icon('phone', 18)} {CFG['phone']}</a><a href="mailto:{CFG['email']}">{icon('mail', 18)} {CFG['email']}</a></div>
 </dialog>
 <main id="main">
@@ -417,7 +426,7 @@ def video_cards(pg, videos):
         w, h = img_size(base + '.jpg') or (9, 16)
         shape = 'wide' if w > h else 'tall'
         dur = f'<span class="vdur notranslate">{v["dur"]}</span>' if v.get('dur') else ''
-        out.append(f'''<figure class="vcard {shape}">
+        out.append(f'''<figure class="vcard {shape}" data-cat="{v.get('cat', '')}">
   <div class="vbox">{dur}<video controls playsinline preload="none" poster="{pg.asset(base + '.jpg')}" width="{w}" height="{h}" title="{esc(v['title'])}"><source src="{pg.asset(base + '.mp4')}" type="video/mp4"></video></div>
   <figcaption><h3>{esc(v['title'])}</h3><p>{esc(v['text'])}</p></figcaption>
 </figure>''')
@@ -527,7 +536,7 @@ def build_home():
 
 <section class="sec" id="video">
   <div class="wrap">
-    <div class="sec-head rv"><div><div class="eyebrow">Видео</div><h2>Йога в движение</h2><p class="muted">Кратки филми от курсовете, практиките край морето и в планината — гледай, дишай с нас и опитай сам.</p></div><a class="link" href="{pg.link('gallery-video')}">Всички видеа {icon('arrow', 18)}</a></div>
+    <div class="sec-head rv"><div><div class="eyebrow">Видео</div><h2>Йога в движение</h2><p class="muted">Кратки филми от курсовете, практиките край морето и в планината — гледай, дишай с мен и опитай сам.</p></div><a class="link" href="{pg.link('gallery-video')}">Всички видеа {icon('arrow', 18)}</a></div>
     <div class="vrow rv">{video_cards(pg, [v for v in CFG['videos'] if v.get('home')])}</div>
   </div>
 </section>
@@ -582,16 +591,10 @@ def build_article(item):
             related = (f'<section class="sec tint"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Още от дневника</div>'
                        f'<h2>Може да те заинтересува</h2></div><a class="link" href="{pg.link("recipes")}">Всички статии {icon("arrow", 18)}</a></div>'
                        f'<div class="cards">{"".join(card(pg, p) for p in same)}</div></div></section>')
-    if item['path'] == 'gallery-video':
-        gallery = (f'<section class="sec"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Йога в движение</div>'
-                   f'<h2>Нашите видеа</h2></div></div><div class="vgrid">{video_cards(pg, CFG["videos"])}</div></div></section>')
-        body_html = '<h2>От YouTube</h2>' + body_html
     tab = 'journal' if is_post else ('courses' if item['path'] == 'yoga-courses' else '')
-    article = f'<article class="sec"><div class="wrap prose" data-lightbox>{body_html}</div></article>'
-    if item['path'] == 'gallery-video':  # our own films first
-        article, gallery = gallery, article
     body = (page_hero(pg, item['title'], eyebrow=eyebrow, image=hero)
-            + article + gallery + related + cta_band(pg))
+            + f'<article class="sec"><div class="wrap prose" data-lightbox>{body_html}</div></article>'
+            + gallery + related + cta_band(pg))
     return pg, layout(pg, item['title'], body, desc=item.get('excerpt'), image=item.get('image'), tab=tab)
 
 
@@ -607,6 +610,40 @@ def build_journal():
     return pg, layout(pg, 'Дневник', body, tab='journal')
 
 
+def video_info(v):
+    base = f'/media/video/{v["file"]}'
+    w, h = img_size(base + '.jpg') or (9, 16)
+    return base, w, h
+
+
+def youtube_list(item):
+    """[(id, title)] of the YouTube clips in content/pages/gallery-video.html"""
+    return re.findall(r'embed/([\w-]+)" title="([^"]*)"', item['body'])
+
+
+def build_video_page(item):
+    """Видео галерия: a moving header, topic filters, my videos and the YouTube clips in one grid."""
+    pg = Page(item['path'])
+    vids, yt = CFG['videos'], youtube_list(item)
+    total = sum(int(v['dur'].split(':')[0]) * 60 + int(v['dur'].split(':')[1]) for v in vids) // 60
+    yt_cards = ''.join(f'''<figure class="vcard wide" data-cat="youtube">
+  <div class="vbox"><iframe loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/{i}" title="{esc(t)}"></iframe></div>
+  <figcaption><h3>{esc(t)}</h3><p>YouTube</p></figcaption></figure>''' for i, t in yt)
+    sub = f'{len(vids)} видеа и около {total} минути практика — от курсовете, морето и планината.'
+    bg, _, _ = video_info(next(v for v in vids if v['file'] == 'joga-po-zalez'))
+    body = (f'''<section class="phero has-img vhero">
+  <video class="ph-bg" data-bgvideo autoplay muted loop playsinline preload="auto" poster="{pg.asset(bg + '.jpg')}" src="{pg.asset(bg + '.mp4')}" aria-hidden="true"></video>
+  <div class="wrap"><div class="eyebrow">Йога в движение</div><h1>Видео галерия</h1><p class="sub">{sub}</p>
+  <div class="btns"><a class="btn" href="#videos">Гледай</a></div></div>
+</section>
+<section class="sec" id="videos"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Моите видеа</div><h2>Избери тема</h2></div></div>
+  {chips(CFG['video_cats'] + [('youtube', 'YouTube')], target='all-videos')}
+  <div class="vgrid" id="all-videos">{video_cards(pg, vids)}{yt_cards}</div>
+</div></section>''')
+    return pg, layout(pg, 'Видео галерия', body + cta_band(pg), desc=sub, image=video_info(vids[0])[0] + '.jpg', tab='gallery')
+
+
 def build_gallery_hub():
     pg = Page('gallery')
     albums, every = [], []
@@ -617,11 +654,11 @@ def build_gallery_hub():
   {pg.img(photos[0][0], sizes='(max-width: 700px) 70vw, 300px', want=600)}
   <div><h3>{esc(a['title'])}</h3><span>{len(photos)} снимки</span></div></a>''')
     body = (page_hero(pg, 'Галерия', eyebrow=f'{len(every)} снимки', sub='Индия, планините, морето и усмивките по пътя.')
-            + f'''<section class="sec"><div class="wrap">
+            + f'''<section class="sec" id="albums"><div class="wrap">
   <h2 class="h-sec">Албуми</h2>
   <div class="albums">{''.join(albums)}</div>
 </div></section>
-<section class="sec tint"><div class="wrap">
+<section class="sec tint" id="photos"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Всички снимки</div><h2>Разгледай</h2></div><a class="link" href="{pg.link('gallery-video')}">Видео галерия {icon('arrow', 18)}</a></div>
   {chips([(a['dir'], a['title']) for a in CFG['albums']], target='all-photos')}
   {masonry(pg, every, 'all-photos')}
@@ -717,6 +754,9 @@ def main():
     pages = [build_home(), build_journal(), build_gallery_hub(), build_faq()]
     pages += [build_album(a) for a in CFG['albums'] if not any(a['path'] == p['path'] for p in PAGES)]
     for item in PAGES:
+        if item['path'] == 'gallery-video':
+            pages.append(build_video_page(item))
+            continue
         pages.append(build_contact(item) if item['path'] == 'contact' else build_article(item))
     pages += [build_article(p) for p in POSTS]
 

@@ -180,6 +180,9 @@
     $$('video').forEach(v => { if (v !== e.target && !v.paused) v.pause(); });
   }, true);
 
+  /* ---------- moving header video: still for reduced motion ---------- */
+  $$('[data-bgvideo]').forEach(v => { if (reduce) { v.removeAttribute('autoplay'); v.pause(); } });
+
   /* ---------- category chips ---------- */
   $$('.chips[data-filter]').forEach(bar => {
     const box = document.getElementById(bar.dataset.filter);
